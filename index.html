@@ -1,14 +1,16 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFF6E4">
 <title>新加坡繽紛獅城手帖｜2027.03.30–04.05</title>
+<meta name="description" content="2027/03/30–04/05 新加坡親子自由行（一大一小）7 天行程：每日時間表、景點英文名稱與唸法、當地中文名、推薦星等、地鐵路線方向與轉乘、行前費用與票價參考。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Huninn&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
   --paper:#FFF6E4;
@@ -131,11 +133,25 @@ section{display:flex;flex-direction:column;gap:14px}
 }
 .day-btn small{font-size:12px;color:var(--ink-soft)}
 .day-btn b{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
-.day-btn[aria-selected="true"]{background:var(--magenta);color:var(--white);box-shadow:var(--shadow);transform:translateY(-3px)}
-.day-btn[aria-selected="true"] small{color:var(--white)}
-.day-rail{position:absolute;bottom:6px;height:0;border-top:3px dashed var(--ink);pointer-events:none}
-.day-mono{position:absolute;bottom:4px;transform:translateX(-50%);transition:left .5s cubic-bezier(.3,1,.4,1);pointer-events:none}
-.day-mono svg{display:block}
+.day-btn{text-decoration:none;color:inherit}
+.day-btn[aria-current="true"]{background:var(--magenta);color:var(--white);box-shadow:var(--shadow);transform:translateY(-3px)}
+.day-btn[aria-current="true"] small{color:var(--white)}
+.days{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));z-index:5;background:var(--paper);padding:12px 2px 10px;margin-top:-8px}
+.day-list{display:flex;flex-direction:column;gap:18px}
+.day-panel{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 96px)}
+.tl-jp{font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.tl-star{font-size:13px;line-height:1.5}
+.stars{letter-spacing:1px}
+.tl-ride{font-size:13px;line-height:1.5;background:var(--paper);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:3px 8px}
+.tl-jp,.tl-star,.tl-ride{overflow-wrap:break-word;word-break:break-word}
+/* 行程地圖 */
+.route-map{display:flex;flex-direction:column;gap:10px;padding:14px}
+.route-canvas{height:440px;width:100%;border:var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--paper)}
+.route-cap{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.leaflet-popup-content{font:14px/1.5 var(--font);color:var(--ink);margin:10px 12px}
+.map-fallback{padding:12px}
+.leaflet-tooltip.map-label{background:var(--white);border:2px solid var(--ink);border-radius:8px;box-shadow:none;color:var(--ink);font:600 12px/1.3 var(--font);padding:1px 6px;white-space:nowrap}
+.leaflet-tooltip.map-label::before{display:none}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink-soft)}
 
@@ -258,61 +274,6 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
 /* 介面微互動 */
 @keyframes pop{0%{transform:scale(.94) translateY(10px)}60%{transform:scale(1.02) translateY(-3px)}100%{transform:none}}
 @keyframes tick{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
-/* 頁首動畫插圖 */
-.hz *{transform-box:fill-box}
-.hz-rays{animation:hz-spin 24s linear infinite}
-.hz-sun{transform-origin:center;animation:hz-pulse 3.6s ease-in-out infinite}
-.hz-cloud{animation:hz-drift 70s linear infinite}
-.hz-cloud.c1{animation-duration:72s;animation-delay:-30s}
-.hz-cloud.c2{animation-duration:96s;animation-delay:-62s}
-.hz-cloud.c3{animation-duration:58s;animation-delay:-12s}
-.hz-plane{animation:hz-fly 17s linear infinite;animation-delay:-4s}
-.hz-bird.b1{animation:hz-glide 22s linear infinite;animation-delay:-8s}
-.hz-bird.b2{animation:hz-glide 28s linear infinite;animation-delay:-19s}
-.hz-wing{transform-origin:50% 100%;animation:hz-flap .7s ease-in-out infinite}
-.hz-wing.w2{animation-duration:.9s}
-.hz-tower{transform-origin:50% 100%;animation:hz-rise .9s cubic-bezier(.3,1.4,.5,1) both}
-.hz-tower.t1{animation-delay:.1s}.hz-tower.t2{animation-delay:.25s}.hz-tower.t3{animation-delay:.4s}
-.hz-deck{animation:hz-drop .7s cubic-bezier(.3,1.5,.5,1) .85s both}
-.hz-lotus{transform-origin:50% 100%;animation:hz-sway 5s ease-in-out infinite}
-.hz-lion *{vector-effect:non-scaling-stroke}
-.hz-lion{transform-origin:50% 100%;animation:hz-breathe 4.5s ease-in-out infinite}
-.hz-flow{animation:hz-stream .7s linear infinite}
-.hz-puff{transform-origin:center;animation:hz-puff 1.1s ease-out infinite}
-.hz-puff.p2{animation-delay:.5s}
-.hz-rip{transform-origin:center;animation:hz-ripple 2.4s ease-out infinite}
-.hz-rip.r2{animation-delay:.8s}.hz-rip.r3{animation-delay:1.6s}
-.hz-mist{transform-origin:center;animation:hz-mist 1.6s ease-out infinite}
-.hz-mist.m2{animation-delay:.5s}.hz-mist.m3{animation-delay:1s}
-.hz-wave.w1{animation:hz-waveL 4s linear infinite}
-.hz-wave.w2{animation:hz-waveR 5.5s linear infinite}
-.hz-wave.w3{animation:hz-waveL 7s linear infinite}
-.hz-reflect{animation:hz-shimmer 3s ease-in-out infinite;opacity:.3}
-.hz-spark{transform-origin:center;animation:hz-twinkle 2.8s ease-in-out infinite}
-.hz-spark.s2{animation-delay:.7s}.hz-spark.s3{animation-delay:1.4s}.hz-spark.s4{animation-delay:2.1s}
-.hz-boat{animation:hz-sail 30s linear infinite;animation-delay:-10s}
-.hz-bob{transform-origin:center;animation:hz-bob 2.4s ease-in-out infinite}
-.hero.hz-paused .hz *{animation-play-state:paused}
-@keyframes hz-spin{to{stroke-dashoffset:-175.93}}
-@keyframes hz-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes hz-drift{from{transform:translateX(-90px)}to{transform:translateX(390px)}}
-@keyframes hz-fly{from{transform:translateX(-60px)}to{transform:translateX(400px)}}
-@keyframes hz-glide{from{transform:translateX(-30px) translateY(0)}50%{transform:translateX(170px) translateY(-6px)}to{transform:translateX(390px) translateY(0)}}
-@keyframes hz-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.7)}}
-@keyframes hz-rise{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
-@keyframes hz-drop{from{transform:translateY(-16px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-@keyframes hz-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
-@keyframes hz-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.018)}}
-@keyframes hz-stream{to{stroke-dashoffset:-11}}
-@keyframes hz-puff{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(-8px,-4px) scale(1.8);opacity:0}}
-@keyframes hz-ripple{0%{transform:scale(.6);opacity:.95}100%{transform:scale(5);opacity:0}}
-@keyframes hz-mist{0%{transform:translateY(0) scale(.7);opacity:.85}100%{transform:translateY(-12px) scale(1.9);opacity:0}}
-@keyframes hz-waveL{to{transform:translateX(-20px)}}
-@keyframes hz-waveR{from{transform:translateX(-20px)}to{transform:translateX(0)}}
-@keyframes hz-shimmer{0%,100%{opacity:.22}50%{opacity:.42}}
-@keyframes hz-twinkle{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1.2);opacity:1}}
-@keyframes hz-sail{from{transform:translateX(-360px)}to{transform:translateX(80px)}}
-@keyframes hz-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -341,193 +302,90 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
   <!-- 首頁 -->
   <header class="hero" id="top">
     <div class="hero-illus">
-    <svg class="hz" viewBox="0 0 360 220" role="img" aria-label="晴朗的新加坡濱海灣動畫插圖：魚尾獅噴水、濱海灣金沙、藝術科學博物館、飄動的雲、飛機與河上小船">
+    <svg viewBox="0 0 360 220" role="img" aria-label="黃昏的新加坡濱海灣：魚尾獅、擎天樹、濱海灣金沙與河上小船插圖">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#6EC6EE"/>
-          <stop offset=".62" stop-color="#B4E3F6"/>
-          <stop offset="1" stop-color="#EAF8F2"/>
+          <stop offset="0" stop-color="#FFE7B8"/>
+          <stop offset=".65" stop-color="#FFC9A3"/>
+          <stop offset="1" stop-color="#FFB09A"/>
         </linearGradient>
         <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#3CC2B4"/>
           <stop offset="1" stop-color="#138A82"/>
         </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#A5E6EC"/>
-          <stop offset="1" stop-color="#4FB8CC"/>
-        </linearGradient>
         <clipPath id="frame"><rect width="360" height="220"/></clipPath>
-        <clipPath id="seaclip"><rect x="0" y="173" width="360" height="47"/></clipPath>
       </defs>
       <g clip-path="url(#frame)">
         <rect width="360" height="220" fill="url(#sky)"/>
-
-        <!-- 太陽 -->
-        <circle class="hz-rays" cx="50" cy="50" r="28" fill="none" stroke="#FFB732" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 15.99"/>
-        <g class="hz-sun">
-          <circle cx="50" cy="50" r="17" fill="#FFD36B" stroke="#1D2E2C" stroke-width="2.5"/>
-          <circle cx="50" cy="50" r="10" fill="#FFE9A8"/>
+        <!-- 夕陽與雲 -->
+        <circle cx="300" cy="126" r="40" fill="#FFE29A"/>
+        <circle cx="300" cy="126" r="28" fill="#FFD36B"/>
+        <g fill="#FFFFFF" opacity=".85">
+          <rect x="34" y="34" width="66" height="14" rx="7"/>
+          <rect x="56" y="24" width="40" height="14" rx="7"/>
+          <rect x="196" y="44" width="54" height="12" rx="6"/>
+          <rect x="214" y="35" width="30" height="12" rx="6"/>
         </g>
-
-        <!-- 飄動的雲 -->
-        <g fill="#FFFFFF" opacity=".92">
-          <g transform="translate(0 40)"><g class="hz-cloud c1"><rect x="0" y="8" width="68" height="14" rx="7"/><rect x="20" y="-2" width="40" height="14" rx="7"/></g></g>
-          <g transform="translate(0 76)"><g class="hz-cloud c2"><rect x="0" y="6" width="52" height="11" rx="5.5"/><rect x="14" y="-2" width="30" height="11" rx="5.5"/></g></g>
-          <g transform="translate(0 22)"><g class="hz-cloud c3"><rect x="0" y="6" width="46" height="10" rx="5"/><rect x="12" y="-2" width="26" height="10" rx="5"/></g></g>
+        <!-- 遠景城市剪影 -->
+        <g fill="#F2A08F" opacity=".75">
+          <rect x="120" y="128" width="16" height="46"/>
+          <rect x="138" y="114" width="12" height="60"/>
+          <rect x="152" y="134" width="18" height="40"/>
+          <rect x="172" y="120" width="12" height="54"/>
+          <rect x="288" y="138" width="14" height="36"/>
+          <rect x="304" y="126" width="12" height="48"/>
+          <rect x="318" y="142" width="20" height="32"/>
         </g>
-
-        <!-- 飛機（去新加坡！） -->
-        <g transform="translate(0 30)">
-          <g class="hz-plane">
-            <path d="M-50 1H-12" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>
-            <g stroke="#1D2E2C" stroke-width="1.8" stroke-linejoin="round">
-              <path d="M-9 -2H12q6 0 8 3q-2 3-8 3H-9z" fill="#FFFFFF"/>
-              <path d="M-9 -2l-4-6h4l5 6z" fill="#EF5080"/>
-              <path d="M1 1.5l-6 9h4.5l8-9z" fill="#EF5080"/>
-            </g>
-          </g>
-        </g>
-
-        <!-- 小鳥 -->
-        <g transform="translate(0 62)">
-          <g class="hz-bird b1"><path class="hz-wing" d="M0 0q4-5 8 0q4-5 8 0" fill="none" stroke="#1D2E2C" stroke-width="1.8" stroke-linecap="round"/></g>
-        </g>
-        <g transform="translate(0 72)">
-          <g class="hz-bird b2"><path class="hz-wing w2" d="M0 0q3-4 6 0q3-4 6 0" fill="none" stroke="#1D2E2C" stroke-width="1.6" stroke-linecap="round"/></g>
-        </g>
-
-        <!-- 遠景城市 -->
-        <g fill="#BFE6F2" opacity=".9">
-          <rect x="0" y="152" width="14" height="22"/>
-          <rect x="70" y="148" width="12" height="26"/>
-          <rect x="176" y="146" width="10" height="28"/>
-          <rect x="188" y="154" width="14" height="20"/>
-          <rect x="300" y="140" width="14" height="34"/>
-        </g>
-        <!-- 右側玻璃大樓 -->
-        <g stroke="#1D2E2C" stroke-width="2.5" stroke-linejoin="round">
-          <path fill="url(#glass)" d="M336 174V102l22-8v80z"/>
-        </g>
-        <path d="M344 172v-66M351 172v-68" stroke="#FFFFFF" stroke-width="1.4" opacity=".7" fill="none"/>
-
         <g stroke="#1D2E2C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-          <!-- 藝術科學博物館（蓮花） -->
-          <path fill="#FFFFFF" d="M12 174v-12q20-6 56 0v12z"/>
-          <g class="hz-lotus">
-            <path fill="#FFFFFF" d="M16 162Q6 146 12 132Q26 142 30 162z"/>
-            <path fill="#FFFFFF" d="M28 162Q22 144 34 126Q46 140 44 162z"/>
-            <path fill="#FFFFFF" d="M42 162Q42 146 56 134Q62 148 54 162z"/>
+          <!-- 濱海灣金沙（三塔＋空中花園） -->
+          <path fill="#FFFFFF" d="M206 174l3-78h14l2 78z"/>
+          <path fill="#FFFFFF" d="M230 174l3-82h14l3 82z"/>
+          <path fill="#FFFFFF" d="M255 174l2-78h14l3 78z"/>
+          <path fill="none" stroke-width="1.5" d="M216 104v62M240 100v66M264 104v62"/>
+          <path fill="#EF5080" d="M200 84h92q6 0 6 4l-3 5H202q-4 0-4-4z"/>
+          <g fill="#4CA66B" stroke-width="1.5">
+            <circle cx="212" cy="82" r="3"/><circle cx="234" cy="82" r="3"/><circle cx="258" cy="82" r="3"/><circle cx="280" cy="82" r="3"/>
           </g>
-          <path fill="none" stroke-width="1.4" d="M20 168h40"/>
-
-          <!-- 濱海灣金沙 三塔 -->
-          <path class="hz-tower t1" fill="url(#glass)" d="M91 174L101 98h16l-6 76z"/>
-          <path class="hz-tower t2" fill="url(#glass)" d="M121 174l2-80h16l2 80z"/>
-          <path class="hz-tower t3" fill="url(#glass)" d="M171 174L161 98h-16l6 76z"/>
-          <g stroke="#FFFFFF" stroke-width="1.2" opacity=".75" fill="none">
-            <path d="M106 104l-6 66M112 104l-5 66M127 100v70M133 100v70M156 104l6 66M150 104l5 66"/>
-          </g>
-          <!-- 空中花園 -->
-          <g class="hz-deck">
-            <path fill="#FFFFFF" d="M80 94L178 90q5 0 4 4l-4 5H96q-16 0-16-5z"/>
-            <path fill="none" stroke="#179B92" stroke-width="2" d="M92 95h78"/>
-            <g fill="#4CA66B" stroke-width="1.4">
-              <circle cx="104" cy="88" r="3"/><circle cx="142" cy="86" r="3"/><circle cx="166" cy="85" r="3"/>
-            </g>
-          </g>
+          <!-- 擎天樹 -->
+          <path fill="#4CA66B" d="M64 174l2-58h8l2 58z"/>
+          <path fill="#EF5080" d="M44 117q26-16 52 0q-26 7-52 0z"/>
+          <path fill="#4CA66B" d="M100 174l2-40h6l2 40z"/>
+          <path fill="#179B92" d="M86 135q19-11 38 0q-19 5-38 0z"/>
+          <path fill="#4CA66B" d="M34 174l1-28h5l1 28z"/>
+          <path fill="#FFB732" d="M24 147q13-8 26 0q-13 4-26 0z"/>
+          <path fill="none" stroke-width="1.5" d="M68 128v40M72 128v40M104 142v28"/>
+          <!-- 棕櫚樹 -->
+          <path fill="none" d="M344 176q-4-26 2-44"/>
+          <path fill="#4CA66B" d="M346 132q-16-8-26 2q14-2 26-2zM346 132q14-10 24-2q-13 0-24 2zM346 132q-8-14-20-12q12 4 20 12zM346 132q8-14 18-14q-10 6-18 14z"/>
+          <!-- 魚尾獅與底座 -->
+          <path fill="#FFF6E4" d="M134 174v-8h48v8z"/>
+          <path fill="#FFFFFF" d="M148 166q-6-14 2-26q6-8 16-6q8 4 8 14q0 10-8 18z"/>
+          <path fill="#FFFFFF" d="M150 166q-12-2-14-14q6 4 12 4"/>
+          <path fill="none" stroke-width="1.5" d="M154 158q3 3 6 0M160 150q3 3 6 0M154 148q3 3 6 0"/>
+          <circle cx="166" cy="128" r="13" fill="#FFB732"/>
+          <circle cx="167" cy="129" r="8.5" fill="#FFFFFF"/>
+          <circle cx="164.5" cy="127" r="1.3" fill="#1D2E2C" stroke="none"/>
+          <circle cx="170" cy="127" r="1.3" fill="#1D2E2C" stroke="none"/>
+          <path fill="#EF5080" stroke-width="1.5" d="M166 131h3l-1.5 2z"/>
+          <path fill="none" stroke="#FFFFFF" stroke-width="5" d="M175 132q20-6 28 42"/>
+          <path fill="none" stroke="#8EDBE4" stroke-width="2.5" d="M175 132q20-6 28 42"/>
         </g>
-
         <!-- 海灣 -->
         <path fill="url(#sea)" stroke="#1D2E2C" stroke-width="2.5" d="M-4 174h368v50H-4z"/>
-        <g fill="#FFFFFF" class="hz-reflect">
-          <rect x="94" y="180" width="12" height="20" rx="3"/>
-          <rect x="124" y="180" width="12" height="24" rx="3"/>
-          <rect x="154" y="180" width="12" height="20" rx="3"/>
-          <rect x="24" y="180" width="30" height="4" rx="2"/>
+        <g fill="#FFFFFF" opacity=".35">
+          <rect x="209" y="180" width="12" height="20" rx="3"/>
+          <rect x="234" y="180" width="12" height="24" rx="3"/>
+          <rect x="258" y="180" width="12" height="20" rx="3"/>
+          <rect x="286" y="182" width="28" height="4" rx="2"/>
         </g>
-        <!-- 流動海浪 -->
-        <g clip-path="url(#seaclip)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".6">
-          <path class="hz-wave w1" d="M0 184 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0"/>
-          <path class="hz-wave w2" d="M0 196 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0"/>
-          <path class="hz-wave w3" d="M0 209 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0 q5 -3 10 0 t10 0"/>
+        <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".7">
+          <path d="M18 188h26M70 198h34M126 186h18M150 206h30M300 200h28M24 210h20"/>
         </g>
-        <!-- 水面閃光 -->
-        <g fill="#FFFFFF">
-          <path class="hz-spark s1" transform="translate(70 190)" d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1z"/>
-          <path class="hz-spark s2" transform="translate(120 208)" d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1z"/>
-          <path class="hz-spark s3" transform="translate(236 196)" d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1z"/>
-          <path class="hz-spark s4" transform="translate(30 204)" d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1z"/>
-        </g>
-
-        <!-- 魚尾獅底座 -->
-        <g stroke="#1D2E2C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-          <path fill="#3E74D8" d="M244 180v-14q11-7 22 0t22 0t22 0t22 0t22 0v14z"/>
-          <path fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".85" d="M248 174q9-6 18 0t18 0t18 0t18 0t18 0"/>
-        </g>
-
-        <!-- 魚尾獅（側面獅頭＋魚尾） -->
-        <g transform="translate(250 54) scale(.30)">
-          <circle cx="164" cy="214" r="150" fill="#FFD36B"/>
-          <g class="hz-lion" stroke="#1D2E2C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
-            <!-- 分叉魚尾鰭 -->
-            <path fill="#FFFFFF" d="M66 348Q34 334 24 298Q20 272 32 250Q40 276 56 284Q56 262 66 242Q80 268 82 300Q84 328 66 348Z"/>
-            <path d="M64 340Q46 316 36 272M68 336Q70 296 66 256" stroke-width="2"/>
-            <!-- 彎曲魚身 -->
-            <path fill="#FFFFFF" d="M106 122L190 108L262 130Q270 200 252 262Q236 322 196 356Q164 388 120 386Q84 382 62 346Q104 352 128 326Q112 300 108 268Q98 220 106 122Z"/>
-            <g stroke-width="2"><path d="M158 236 q8 8 16 0t16 0t16 0"/><path d="M150 258 q8 8 16 0t16 0t16 0"/><path d="M160 280 q8 8 16 0t16 0t16 0"/><path d="M152 302 q8 8 16 0t16 0t16 0"/><path d="M150 324 q8 8 16 0t16 0t16 0"/><path d="M140 346 q8 8 16 0t16 0t16 0"/><path d="M128 366 q8 8 16 0t16 0t16 0"/></g>
-            <!-- 火焰鬃毛 -->
-            <path fill="#FFFFFF" d="M112 46Q132 6 182 6Q170 26 188 34Q220 34 236 62Q222 68 228 82Q252 94 262 126Q246 130 248 144Q268 164 270 202Q248 196 238 178L196 150L128 112Z"/>
-            <path d="M150 30Q166 24 176 30M178 56Q196 52 206 62M196 88Q214 86 224 98M212 120Q230 120 238 134M226 152Q242 156 248 170" stroke-width="2.2"/>
-            <!-- 側面獅頭 -->
-            <path fill="#FFFFFF" d="M44 74Q40 62 52 57L80 44Q100 28 126 34Q152 42 154 70L152 104Q148 132 118 134Q90 136 76 126Q58 126 62 114L88 102Q62 100 52 94Q44 88 44 74Z"/>
-            <path d="M98 84Q114 96 110 116" stroke-width="2.2"/>
-            <!-- 耳朵 -->
-            <circle cx="134" cy="46" r="12" fill="#FFFFFF"/>
-            <circle cx="135" cy="48" r="5.5" fill="#FF8FA8" stroke="none"/>
-            <!-- 張開的嘴：深色口腔、舌頭、上下尖牙 -->
-            <path fill="#1D2E2C" d="M52 94Q70 99 88 102L62 114Q54 104 52 94Z"/>
-            <path fill="#FF8FA8" stroke-width="1.8" d="M64 108Q76 103 86 103L72 112Z"/>
-            <path fill="#FFFFFF" stroke-width="1.6" d="M58 95l4 9l4-8zM76 102l-3 -7l-5 5z"/>
-            <!-- 鼻、眉、眼 -->
-            <path fill="#1D2E2C" d="M44 74Q46 63 58 64Q58 76 48 80Z"/>
-            <path d="M82 58Q98 48 114 58" stroke-width="3.2"/>
-            <path fill="#1D2E2C" stroke="none" d="M88 68Q98 60 108 68Q98 76 88 68Z"/>
-            <circle cx="98" cy="67" r="2" fill="#FFFFFF" stroke="none"/>
-            <circle cx="112" cy="96" r="7" fill="#FF8FA8" stroke="none" opacity=".6"/>
-            <path d="M62 84h.1M70 82h.1M78 85h.1" stroke-width="3.4"/>
-          </g>
-        </g>
-
-        <!-- 噴水 -->
-        <g fill="none" stroke-linecap="round">
-          <path d="M268 84Q226 66 196 170" stroke="#FFFFFF" stroke-width="5.5"/>
-          <path d="M268 84Q226 66 196 170" stroke="#8EDBE4" stroke-width="2.8"/>
-          <path class="hz-flow" d="M268 84Q226 66 196 170" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="3 8"/>
-        </g>
-        <circle class="hz-puff p1" cx="267" cy="86" r="3" fill="#FFFFFF"/>
-        <circle class="hz-puff p2" cx="263" cy="82" r="2.2" fill="#FFFFFF"/>
-        <!-- 落水漣漪與水霧 -->
-        <g fill="none" stroke="#FFFFFF" stroke-width="1.8">
-          <ellipse class="hz-rip r1" cx="196" cy="175" rx="4" ry="1.5"/>
-          <ellipse class="hz-rip r2" cx="196" cy="175" rx="4" ry="1.5"/>
-          <ellipse class="hz-rip r3" cx="196" cy="175" rx="4" ry="1.5"/>
-        </g>
-        <g fill="#FFFFFF">
-          <circle class="hz-mist m1" cx="192" cy="170" r="3"/>
-          <circle class="hz-mist m2" cx="200" cy="170" r="2.6"/>
-          <circle class="hz-mist m3" cx="196" cy="168" r="2.2"/>
-        </g>
-
-        <!-- 河上小船（緩緩駛過） -->
-        <g class="hz-boat">
-          <g class="hz-bob">
-            <path d="M272 198h26" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" opacity=".9"/>
-            <g stroke="#1D2E2C" stroke-width="2.5" stroke-linejoin="round">
-              <path fill="#FFB732" d="M304 186h22l-2 7h-18z"/>
-              <path fill="#EF5080" d="M292 192h48l-6 10h-36z"/>
-              <path fill="none" stroke-width="1.5" d="M300 197h32"/>
-            </g>
-          </g>
+        <!-- 河上小船 -->
+        <g stroke="#1D2E2C" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#FFB732" d="M304 186h22l-2 7h-18z"/>
+          <path fill="#EF5080" d="M292 192h48l-6 10h-36z"/>
+          <path fill="none" stroke-width="1.5" d="M300 197h32"/>
         </g>
       </g>
     </svg>
@@ -595,7 +453,15 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
   <!-- 每日行程 -->
   <section id="plan">
     <h2 class="sec-title"><span class="dot" style="background:var(--saffron)"></span>每日行程</h2>
-    <div class="days" role="tablist" aria-label="選擇日期" id="dayTabs"></div>
+    <nav class="days" aria-label="跳到日期" id="dayTabs">
+      <a class="day-btn" href="#d0330"><small>3 月</small><b>30</b><small>週二</small></a>
+      <a class="day-btn" href="#d0331"><small>3 月</small><b>31</b><small>週三</small></a>
+      <a class="day-btn" href="#d0401"><small>4 月</small><b>1</b><small>週四</small></a>
+      <a class="day-btn" href="#d0402"><small>4 月</small><b>2</b><small>週五</small></a>
+      <a class="day-btn" href="#d0403"><small>4 月</small><b>3</b><small>週六</small></a>
+      <a class="day-btn" href="#d0404"><small>4 月</small><b>4</b><small>週日</small></a>
+      <a class="day-btn" href="#d0405"><small>4 月</small><b>5</b><small>週一</small></a>
+    </nav>
     <div class="legend" aria-label="交通標籤說明">
       <span>交通：</span>
       <span class="tag t-air">飛機</span>
@@ -604,7 +470,413 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
       <span class="tag t-mono">聖淘沙捷運</span>
       <span class="tag t-walk">步行</span>
     </div>
-    <div class="day-panel" id="dayPanel" role="tabpanel" tabindex="0"></div>
+    <div class="day-list">
+    <article class="day-panel" id="d0330" data-date="03/30" aria-labelledby="h-d0330">
+      <div class="day-head"><div class="day-icon" style="background:var(--teal)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#179B92" d="M26 26l-8 14h7l11-13z"/><path fill="#FFFFFF" d="M8 20h28q8 0 8 4t-8 4H14q-6 0-6-8z"/><path fill="#EF5080" d="M8 20l-3-10h6l7 10z"/></g></svg></div><div><p>Day 1・03/30（二）</p><h3 id="h-d0330">抵達獅城＋星耀樟宜＋老巴剎</h3><p>機場室內瀑布開啟旅程，晚上大啖沙嗲</p></div></div>
+      <ul class="tl">
+        <li data-map="Changi Airport Terminal 3" data-name="抵達樟宜機場 T3">
+          <div class="tl-time">12:35</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Changi%20Airport%20Terminal%203&amp;travelmode=transit" target="_blank" rel="noopener">抵達樟宜機場 T3<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Changi Airport Terminal 3</span><br>唸法：Changi 唸「CHAHNG-ee」<br>當地中文：樟宜機場第三航站</p>
+            <div class="tags"><span class="tag t-air">CI753 抵達</span></div>
+            <div class="tl-desc">出發前 3 天內填妥 SG Arrival Card，可走自動通關。領行李後沿連通道前往星耀樟宜，大件行李可先寄放在 Jewel 行李寄存處或直接推著逛。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Jewel Changi Airport" data-name="星耀樟宜 Jewel（雨漩渦瀑布）">
+          <div class="tl-time">13:15</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jewel%20Changi%20Airport&amp;travelmode=transit" target="_blank" rel="noopener">星耀樟宜 Jewel（雨漩渦瀑布）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Jewel Changi Airport – HSBC Rain Vortex</span><br>唸法：Jewel 唸「JOO-ul」<br>當地中文：星耀樟宜・匯豐雨漩渦</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：40 公尺室內瀑布免費看，就在機場，抵達第一站最震撼。</p>
+            <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
+            <div class="tl-desc">40 公尺室內瀑布與森林谷免費參觀！在 B2 美食街吃午餐；頂樓星空花園（Canopy Park）成人約 SGD 8、兒童約 SGD 6，視體力加購。</div><div class="tl-link"><a class="map-link" href="https://www.jewelchangiairport.com/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li class="must" data-map="Hotel Mi Rochor Singapore" data-name="地鐵前往米梧槽酒店 Check-in">
+          <div class="tl-time">15:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Mi%20Rochor%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">地鐵前往米梧槽酒店 Check-in<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Hotel Mi Rochor</span><br>唸法：Rochor 唸「ROH-chor」（梧槽）<br>當地中文：米梧槽酒店</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 45 分</span><span class="tag t-walk">步行約 3 分</span></div>
+            <p class="tl-ride">搭乘：樟宜機場站 CG2 搭綠線機場支線（往 Tanah Merah），坐 1 站到 Expo（CG1／DT35）下車；站內轉藍線 Downtown Line 往 Bukit Panjang 方向，到 Rochor（DT13）。Expo 轉乘要走一段路，約 5 分鐘。</p>
+            <div class="tl-desc">樟宜機場站搭綠線（CG 支線）往 Expo，轉藍線 Downtown Line 到 Rochor 站，約 40–50 分鐘。7 歲以下兒童搭地鐵免費。入住後先補水休息。</div>
+          </div>
+        </li>
+        <li data-map="Bugis Street Singapore" data-name="武吉士街・白沙浮廣場散步">
+          <div class="tl-time">17:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bugis%20Street%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">武吉士街・白沙浮廣場散步<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span></div>
+            <p class="tl-jp"><span lang="en">英文：Bugis Street &amp; Bugis Junction</span><br>唸法：Bugis 唸「BOO-gis」<br>當地中文：武吉士街・白沙浮廣場</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★☆☆</span> 推薦 3/5：離飯店近，買水果零食、熟悉環境方便；商品偏觀光客取向。</p>
+            <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
+            <div class="tl-desc">飯店步行約 8 分鐘，順便買明天的水果與零食，熟悉周邊。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Lau Pa Sat Singapore" data-name="老巴剎沙嗲街晚餐">
+          <div class="tl-time">19:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lau%20Pa%20Sat%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">老巴剎沙嗲街晚餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Lau Pa Sat (Boon Tat Street Satay)</span><br>唸法：Lau Pa Sat 唸「LOW-pah-SAHT」（福建話「老巴剎」＝老市場）<br>當地中文：老巴剎・沙嗲街</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：維多利亞式鑄鐵老市場，晚上封街烤沙嗲，最有新加坡夜晚氣氛。</p>
+            <div class="tags"><span class="tag t-mrt">地鐵藍線 10 分</span><span class="tag t-walk">步行約 4 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Expo 方向，4 站到 Downtown（DT17），步行約 4 分。</p>
+            <div class="tl-desc">藍線至 Downtown 站步行約 4 分鐘。晚上 7 點後 Boon Tat Street 封街變身露天沙嗲夜市，點綜合沙嗲配甘蔗汁超有氣氛！</div><div class="tl-link"><a class="map-link" href="https://www.laupasat.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0331" data-date="03/31" aria-labelledby="h-d0331">
+      <div class="day-head"><div class="day-icon" style="background:var(--magenta)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="none" d="M24 42V20"/><path fill="#4CA66B" d="M24 20Q10 10 6 22q11-2 18-2zM24 20Q38 10 42 22q-11-2-18-2z"/><path fill="#EF5080" d="M24 20Q13 6 13 15q6 3 11 5zM24 20Q35 6 35 15q-6 3-11 5z"/><circle cx="24" cy="20" r="4.5" fill="#FFB732"/></g></svg></div><div><p>Day 2・03/31（三）</p><h3 id="h-d0331">魚尾獅＋濱海灣花園＋雙燈光秀</h3><p>早上拍明信片地標，下午躲進冷室，晚上連看兩場秀</p></div></div>
+      <ul class="tl">
+        <li class="must" data-map="Merlion Park Singapore" data-name="魚尾獅公園 Merlion Park">
+          <div class="tl-time">09:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Merlion%20Park%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">魚尾獅公園 Merlion Park<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Merlion Park</span><br>唸法：Merlion 唸「MER-lie-on」<br>當地中文：魚尾獅公園</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：新加坡最經典地標，早上順光、人少最好拍。</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 10 分</span><span class="tag t-walk">步行約 8 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Expo 方向，4 站到 Downtown（DT17），步行約 8 分。</p>
+            <div class="tl-desc">早上順光、人少，拍經典「接水」借位照，對岸就是金沙酒店。免費開放。搭藍線到 Downtown 站或紅綠線到 Raffles Place 站步行約 8 分。</div><div class="tl-link"><a class="map-link" href="https://www.visitsingapore.com/see-do-singapore/recreation-leisure/viewpoints/merlion-park/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Helix Bridge Singapore" data-name="沿海灣步道走到金沙・螺旋橋">
+          <div class="tl-time">10:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Helix%20Bridge%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">沿海灣步道走到金沙・螺旋橋<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Helix Bridge &amp; Esplanade</span><br>唸法：Esplanade 唸「ES-plah-nayd」<br>當地中文：螺旋橋・濱海藝術中心</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：沿水岸看榴槤殼、金沙到螺旋橋，免費又好拍。</p>
+            <div class="tags"><span class="tag t-walk">步行約 20 分</span></div>
+            <div class="tl-desc">經濱海藝術中心「榴槤殼」與螺旋橋散步到金沙，公共空間免費。太熱就提早進 The Shoppes 商場吹冷氣。</div>
+          </div>
+        </li>
+        <li data-map="Rasapura Masters Marina Bay Sands" data-name="金沙購物中心美食廣場午餐">
+          <div class="tl-time">11:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rasapura%20Masters%20Marina%20Bay%20Sands&amp;travelmode=transit" target="_blank" rel="noopener">金沙購物中心美食廣場午餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Rasapura Masters (The Shoppes at Marina Bay Sands)</span><br>唸法：Rasapura 唸「RAH-sah-POO-rah」<br>當地中文：金沙購物中心美食廣場</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★☆☆</span> 推薦 3/5：有冷氣、選擇多，正午避暑；價格比熟食中心高一些。</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">The Shoppes B2 美食街有冷氣，推薦海南雞飯或肉骨茶，正午讓小孩休息避曬。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Gardens by the Bay Cloud Forest" data-name="濱海灣花園雙冷室（花穹＋雲霧林）">
+          <div class="tl-time">13:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gardens%20by%20the%20Bay%20Cloud%20Forest&amp;travelmode=transit" target="_blank" rel="noopener">濱海灣花園雙冷室（花穹＋雲霧林）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Gardens by the Bay – Flower Dome &amp; Cloud Forest</span><br>當地中文：濱海灣花園・花穹＆雲霧林</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：室內瀑布加冷室避暑，大人小孩都喜歡，下午最熱時段剛好。</p>
+            <div class="tags"><span class="tag t-walk">經天橋步行約 10 分</span></div>
+            <div class="tl-desc">冷室約 23–25°C，最熱時段躲進來剛好；雲霧林一進門就是 35 公尺室內瀑布，兩館各抓 1–1.5 小時。外國旅客套票成人約 SGD 46、兒童（3–12）約 SGD 32（依特展浮動），先買電子票掃碼入園，並確認當日非維護休館日。</div><div class="tl-link"><a class="map-link" href="https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="OCBC Skyway" data-name="OCBC Skyway 空中步道">
+          <div class="tl-time">17:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=OCBC%20Skyway&amp;travelmode=transit" target="_blank" rel="noopener">OCBC Skyway 空中步道<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視時間</span></div>
+            <p class="tl-jp"><span lang="en">英文：OCBC Skyway</span><br>唸法：OCBC 逐字母唸「O-C-B-C」<br>當地中文：華僑銀行空中步道</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★☆☆</span> 推薦 3/5：高空看擎天樹與夕陽，但要付費、遇雨暫停。</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">走在 22 公尺高的擎天樹之間看夕陽。成人約 SGD 14、兒童（3–12）約 SGD 10；遇雨或雷電暫停。也可直接在樹叢下野餐休息等燈光秀。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Supertree Grove Gardens by the Bay" data-name="花園狂想曲燈光秀（Supertree Grove）">
+          <div class="tl-time">19:45</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Supertree%20Grove%20Gardens%20by%20the%20Bay&amp;travelmode=transit" target="_blank" rel="noopener">花園狂想曲燈光秀（Supertree Grove）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Garden Rhapsody (Supertree Grove)</span><br>當地中文：花園狂想曲燈光秀・擎天樹叢</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：免費，躺在擎天樹下看燈光音樂秀，親子必看。</p>
+            <div class="tags"><span class="tag t-walk">步行約 2 分</span></div>
+            <div class="tl-desc">免費、約 15 分鐘。19:30 前找好樹下位置，坐著或躺著仰望最舒服。</div><div class="tl-link"><a class="map-link" href="https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Event Plaza Marina Bay Sands" data-name="金沙「幻彩生輝」水舞光影秀">
+          <div class="tl-time">21:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Event%20Plaza%20Marina%20Bay%20Sands&amp;travelmode=transit" target="_blank" rel="noopener">金沙「幻彩生輝」水舞光影秀<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span></div>
+            <p class="tl-jp"><span lang="en">英文：Spectra – A Light &amp; Water Show (Event Plaza, Marina Bay Sands)</span><br>當地中文：濱海灣金沙「幻彩生輝」水舞光影秀</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：免費，能和擎天樹燈光秀串聯；小孩累了可跳過。</p>
+            <div class="tags"><span class="tag t-walk">步行約 12 分</span><span class="tag t-mrt">地鐵藍線 12 分</span></div>
+            <p class="tl-ride">搭乘：Bayfront（DT16）搭藍線往 Bukit Panjang 方向，3 站到 Rochor（DT13）。</p>
+            <div class="tl-desc">看完擎天樹後穿過金沙購物中心到戶外水岸廣場，接上 21:00 免費水舞秀（約 15 分）。看完從 Bayfront 站搭藍線直達 Rochor，回飯店超方便。</div><div class="tl-link"><a class="map-link" href="https://www.marinabaysands.com/attractions/spectra.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0401" data-date="04/01" aria-labelledby="h-d0401">
+      <div class="day-head"><div class="day-icon" style="background:var(--saffron)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="22" r="14" fill="#179B92"/><path fill="#4CA66B" d="M16 15q6 2 8 6t-4 8q-6-2-6-8t2-6zM28 14q5 3 4 9t-6 4q-2-5 2-13z"/><path fill="#FFB732" d="M12 42h24l-4-6H16z"/><path fill="none" stroke="#EF5080" d="M8 28q16 6 32-8"/></g></svg></div><div><p>Day 3・04/01（四）</p><h3 id="h-d0401">聖淘沙・環球影城全日</h3><p>把整天留給孩子最期待的主題樂園</p></div></div>
+      <ul class="tl">
+        <li class="must" data-map="VivoCity Sentosa Express Station" data-name="前往怡豐城 VivoCity 轉聖淘沙捷運">
+          <div class="tl-time">09:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=VivoCity%20Sentosa%20Express%20Station&amp;travelmode=transit" target="_blank" rel="noopener">前往怡豐城 VivoCity 轉聖淘沙捷運<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：VivoCity – Sentosa Express (VivoCity Station, Level 3)</span><br>唸法：Vivo 唸「VEE-voh」；Sentosa 唸「sen-TOH-sah」<br>當地中文：怡豐城・聖淘沙捷運</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 25 分</span><span class="tag t-mono">聖淘沙捷運 5 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Bukit Panjang 方向，1 站到 Little India（DT12／NE7）；轉紫線 North East Line 往 HarbourFront，坐到終點 HarbourFront（NE1）。上 VivoCity 3 樓搭聖淘沙捷運，第 1 站 Resorts World 下車。</p>
+            <div class="tl-desc">Rochor 搭藍線至 Little India 轉紫線到 HarbourFront（約 25 分），上 VivoCity 3 樓搭 Sentosa Express 到 Resorts World 站，刷卡即可進島。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Universal Studios Singapore" data-name="新加坡環球影城 Universal Studios">
+          <div class="tl-time">10:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Universal%20Studios%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">新加坡環球影城 Universal Studios<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Universal Studios Singapore</span><br>當地中文：新加坡環球影城</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：孩子最期待的主題樂園，週四平日人較少。</p>
+            <div class="tags"><span class="tag t-walk">步行約 3 分</span></div>
+            <div class="tl-desc">週四平日人比週末少。先衝熱門設施（變形金剛 3D、侏羅紀、小小兵樂園），再慢慢逛。門票依日期浮動，非尖峰起價成人約 SGD 76、兒童（4–12）約 SGD 69；購票前查好身高限制與設施維修公告。</div><div class="tl-link"><a class="map-link" href="https://www.rwsentosa.com/en/attractions/universal-studios-singapore" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Universal Studios Singapore" data-name="園區內午餐">
+          <div class="tl-time">12:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Universal%20Studios%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">園區內午餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Lunch inside Universal Studios</span><br>當地中文：園區內午餐</p>
+            <div class="tags"><span class="tag t-walk">園內步行</span></div>
+            <div class="tl-desc">錯開 11:30–13:00 尖峰，可提早或晚點吃，排隊時間差很多。</div>
+          </div>
+        </li>
+        <li data-map="Singapore Oceanarium" data-name="新加坡海洋館 Singapore Oceanarium（原 S.E.A. 海洋館）">
+          <div class="tl-time">16:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Singapore%20Oceanarium&amp;travelmode=transit" target="_blank" rel="noopener">新加坡海洋館 Singapore Oceanarium（原 S.E.A. 海洋館）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span></div>
+            <p class="tl-jp"><span lang="en">英文：Singapore Oceanarium (formerly S.E.A. Aquarium)</span><br>唸法：Oceanarium 唸「oh-shuh-NAIR-ee-um」<br>當地中文：新加坡海洋館（原 S.E.A. 海洋館）</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：擴建後更大，巨型觀景窗很震撼；門票不便宜，體力夠再去。</p>
+            <div class="tags"><span class="tag t-walk">步行約 4 分</span></div>
+            <div class="tl-desc">原 S.E.A. 海洋館已於 2025 年 7 月改名擴建為 Singapore Oceanarium，規模約為原本 3 倍。若提早出園就在隔壁，巨型海底觀景窗讓小孩看到入迷。改名後票價可能已調整（舊 S.E.A. 時期成人約 SGD 44、兒童約 SGD 33），購票前請查官網。累了就跳過，不硬塞付費景點。</div><div class="tl-link"><a class="map-link" href="https://www.rwsentosa.com/en/attractions/sea-aquarium" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="VivoCity Singapore" data-name="回 VivoCity 晚餐後返回飯店">
+          <div class="tl-time">18:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=VivoCity%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">回 VivoCity 晚餐後返回飯店<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：VivoCity</span><br>唸法：Vivo 唸「VEE-voh」<br>當地中文：怡豐城</p>
+            <div class="tags"><span class="tag t-mono">聖淘沙捷運 5 分</span><span class="tag t-mrt">地鐵約 25 分</span></div>
+            <p class="tl-ride">搭乘：Resorts World 站搭聖淘沙捷運回 VivoCity；HarbourFront（NE1）搭紫線往 Punggol Coast 方向到 Little India（NE7），轉藍線往 Expo 方向，1 站到 Rochor（DT13）。</p>
+            <div class="tl-desc">搭聖淘沙捷運出島（出島免費），在 VivoCity 美食街吃晚餐，再搭紫線轉藍線回飯店早點休息，明天是動物園日。</div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0402" data-date="04/02" aria-labelledby="h-d0402">
+      <div class="day-head"><div class="day-icon" style="background:var(--jade)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="14" r="5" fill="#1D2E2C"/><circle cx="34" cy="14" r="5" fill="#1D2E2C"/><circle cx="24" cy="26" r="14" fill="#FFFFFF"/><ellipse cx="18" cy="24" rx="3.5" ry="4.5" fill="#1D2E2C"/><ellipse cx="30" cy="24" rx="3.5" ry="4.5" fill="#1D2E2C"/><circle cx="18" cy="23" r="1" fill="#FFFFFF" stroke="none"/><circle cx="30" cy="23" r="1" fill="#FFFFFF" stroke="none"/><path fill="#EF5080" d="M21 30h6l-3 3.5z"/></g></svg></div><div><p>Day 4・04/02（五）</p><h3 id="h-d0402">萬態野生動物世界（河川生態園＋夜間動物園）</h3><p>看大熊貓、坐遊船，天黑再搭遊園車探險</p></div></div>
+      <ul class="tl">
+        <li data-map="Ya Kun Kaya Toast Bugis Junction" data-name="睡飽飽・亞坤咖椰吐司早餐">
+          <div class="tl-time">09:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ya%20Kun%20Kaya%20Toast%20Bugis%20Junction&amp;travelmode=transit" target="_blank" rel="noopener">睡飽飽・亞坤咖椰吐司早餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Ya Kun Kaya Toast (Bugis Junction)</span><br>唸法：Ya Kun 唸「YAH-koon」；Kaya 唸「KAH-yah」<br>當地中文：亞坤咖椰吐司</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：咖椰吐司配半熟蛋的國民早餐，道地又不貴。</p>
+            <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
+            <div class="tl-desc">昨天玩了一整天，今天早上不趕！步行到 Bugis 吃「咖椰吐司＋半熟蛋＋美祿」國民早餐。</div>
+          </div>
+        </li>
+        <li data-map="Khatib MRT Station" data-name="地鐵＋Mandai 接駁車前往園區">
+          <div class="tl-time">12:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Khatib%20MRT%20Station&amp;travelmode=transit" target="_blank" rel="noopener">地鐵＋Mandai 接駁車前往園區<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Khatib MRT Station + Mandai Khatib Shuttle</span><br>唸法：Khatib 唸「KAH-tib」；Mandai 唸「MAHN-dye」<br>當地中文：卡迪站・萬態接駁車</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 40 分</span><span class="tag t-bus">Mandai 接駁車 15 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Bukit Panjang 方向，2 站到 Newton（DT11／NS21）；轉紅線 North South Line 往 Jurong East 方向，7 站到 Khatib（NS14）。出站依「Mandai Shuttle」指標搭接駁車。</p>
+            <div class="tl-desc">搭地鐵至 Khatib 站（NS14），轉乘 Mandai Khatib Shuttle 接駁車直達園區（約 15–20 分，約每 15 分一班，7 歲以上單程約 SGD 2.5）。別搭成繞路的一般公車。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/plan-your-visit/getting-to-and-around/getting-to-mandai-wildlife-reserve.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li class="must" data-map="River Wonders Singapore" data-name="河川生態園 River Wonders">
+          <div class="tl-time">13:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=River%20Wonders%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">河川生態園 River Wonders<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：River Wonders</span><br>當地中文：河川生態園</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：步道多有遮蔽、能看大熊貓，午後雷雨也不怕。</p>
+            <div class="tags"><span class="tag t-walk">步行約 3 分</span></div>
+            <div class="tl-desc">大部分步道有遮蔽，不怕午後雷雨。看大熊貓、海牛館，還能搭亞馬遜河探索船（有身高限制，以現場公告為準）。建議買「河川生態園＋夜間動物園」雙園套票（目前參考成人約 SGD 98、兒童約 SGD 70），購票前確認可同日使用。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/river-wonders.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Night Safari Singapore" data-name="園區內晚餐・休息">
+          <div class="tl-time">17:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Night%20Safari%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">園區內晚餐・休息<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Dinner at Mandai</span><br>當地中文：園區內晚餐</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">在夜間動物園入口旁餐廳吃晚餐，讓小孩充電、補水，等天黑入園。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Night Safari Singapore" data-name="夜間野生動物園 Night Safari">
+          <div class="tl-time">19:15</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Night%20Safari%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">夜間野生動物園 Night Safari<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Night Safari</span><br>當地中文：夜間野生動物園</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：全球首座夜間動物園，搭遊園車看夜行動物，新加坡獨有的體驗。</p>
+            <div class="tags"><span class="tag t-walk">步行約 1 分</span></div>
+            <div class="tl-desc">全球首座夜間動物園！先搭遊園車看夜行動物，再看「夜晚的精靈」動物秀（座位需提前上官網預約）。單買成人約 SGD 58、兒童約 SGD 41，以官網為準。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/night-safari.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Hotel Mi Rochor Singapore" data-name="接駁車轉地鐵回飯店">
+          <div class="tl-time">21:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Mi%20Rochor%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">接駁車轉地鐵回飯店<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Hotel Mi Rochor</span><br>唸法：Rochor 唸「ROH-chor」<br>當地中文：米梧槽酒店</p>
+            <div class="tags"><span class="tag t-bus">Mandai 接駁車 15 分</span><span class="tag t-mrt">地鐵約 40 分</span></div>
+            <p class="tl-ride">搭乘：接駁車回 Khatib（NS14），搭紅線往 Marina South Pier 方向到 Newton（NS21）；轉藍線往 Expo 方向，2 站到 Rochor（DT13）。</p>
+            <div class="tl-desc">小孩通常已經很睏，回程約 60 分鐘。若太累，可在園區排 Grab（選 GrabFamily 有兒童座椅）直接回飯店。</div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0403" data-date="04/03" aria-labelledby="h-d0403">
+      <div class="day-head"><div class="day-icon" style="background:var(--teal)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFB732" d="M12 26q-4-8 2-14q5-4 10-2q5-2 10 2q6 6 2 14z"/><circle cx="24" cy="24" r="9" fill="#FFFFFF"/><circle cx="21" cy="22" r="1.5" fill="#1D2E2C" stroke="none"/><circle cx="27" cy="22" r="1.5" fill="#1D2E2C" stroke="none"/><path fill="#EF5080" d="M22 26h4l-2 2.5z"/><path fill="#179B92" d="M6 38q9-4 18 0t18 0v6H6z"/></g></svg></div><div><p>Day 5・04/03（六）</p><h3 id="h-d0403">牛車水＋國家博物館＋克拉碼頭</h3><p>熟食中心吃美食、冷氣博物館避暑，傍晚河畔散步</p></div></div>
+      <ul class="tl">
+        <li class="must" data-map="Buddha Tooth Relic Temple Singapore" data-name="牛車水 Chinatown・佛牙寺龍華院">
+          <div class="tl-time">10:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buddha%20Tooth%20Relic%20Temple%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">牛車水 Chinatown・佛牙寺龍華院<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Chinatown – Buddha Tooth Relic Temple &amp; Museum</span><br>當地中文：牛車水・佛牙寺龍華院</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：免費參觀、建築華麗，順逛牛車水寶塔街買伴手禮。</p>
+            <div class="tags"><span class="tag t-mrt">地鐵藍線 8 分</span><span class="tag t-walk">步行約 5 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Expo 方向，6 站到 Chinatown（DT19）。</p>
+            <div class="tl-desc">藍線直達 Chinatown 站。逛寶塔街買伴手禮、參觀免費開放的佛牙寺（大殿需著過膝衣物，門口可借沙龍）。</div><div class="tl-link"><a class="map-link" href="https://www.btrts.org.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li class="must" data-map="Maxwell Food Centre" data-name="麥士威熟食中心午餐（天天海南雞飯）">
+          <div class="tl-time">11:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Maxwell%20Food%20Centre&amp;travelmode=transit" target="_blank" rel="noopener">麥士威熟食中心午餐（天天海南雞飯）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Maxwell Food Centre – Tian Tian Hainanese Chicken Rice</span><br>唸法：Tian Tian 唸「tyen-tyen」（天天）<br>當地中文：麥士威熟食中心・天天海南雞飯</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：經典海南雞飯就在這裡，便宜道地，佛牙寺正對面。</p>
+            <div class="tags"><span class="tag t-walk">步行約 2 分</span></div>
+            <div class="tl-desc">佛牙寺正對面！天天海南雞飯、老伴豆花、金華魚片米粉。週六人多，11:30 前到可少排隊；記得帶現金與面紙。</div>
+          </div>
+        </li>
+        <li data-map="National Museum of Singapore" data-name="新加坡國家博物館">
+          <div class="tl-time">13:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=National%20Museum%20of%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">新加坡國家博物館<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視情況</span></div>
+            <p class="tl-jp"><span lang="en">英文：National Museum of Singapore</span><br>當地中文：新加坡國家博物館</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：冷氣足、互動展區小孩看得下去，下午最熱時段避暑。</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 10 分</span><span class="tag t-walk">步行約 6 分</span></div>
+            <p class="tl-ride">搭乘：Chinatown（DT19）搭藍線往 Expo 方向，2 站到 Bencoolen（DT21），步行約 6 分。</p>
+            <div class="tl-desc">最熱的下午躲進冷氣博物館，互動展區小孩也看得下去（每日 10:00–19:00；非居民成人約 SGD 20、6 歲以下免費）。停留 1.5–2 小時。</div><div class="tl-link"><a class="map-link" href="https://www.nhb.gov.sg/nationalmuseum/plan-your-visit/visitor-information/admissions" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Fort Canning Park" data-name="福康寧公園散步">
+          <div class="tl-time">16:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fort%20Canning%20Park&amp;travelmode=transit" target="_blank" rel="noopener">福康寧公園散步<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">可彈性跳過</span></div>
+            <p class="tl-jp"><span lang="en">英文：Fort Canning Park</span><br>當地中文：福康寧公園</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★☆☆</span> 推薦 3/5：就在博物館後方，綠意舒服；累了可直接跳過。</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">就在博物館後方，綠意與殖民時期建築，傍晚涼一點適合走走。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Song Fa Bak Kut Teh Clarke Quay" data-name="克拉碼頭河畔・松發肉骨茶晚餐">
+          <div class="tl-time">17:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Song%20Fa%20Bak%20Kut%20Teh%20Clarke%20Quay&amp;travelmode=transit" target="_blank" rel="noopener">克拉碼頭河畔・松發肉骨茶晚餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Clarke Quay – Song Fa Bak Kut Teh</span><br>唸法：Quay 唸「KEE」（不是 kway）；Bak Kut Teh 唸「BAH-koot-TEH」<br>當地中文：克拉碼頭・松發肉骨茶</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：胡椒排骨湯可續，傍晚河畔彩色倉庫很好拍。</p>
+            <div class="tags"><span class="tag t-walk">步行約 10 分</span></div>
+            <div class="tl-desc">彩色倉庫街傍晚超好拍。晚餐吃必比登推薦「松發肉骨茶」（胡椒排骨湯可續），小孩可點滷豬腳或青菜。可自費搭新加坡河遊船（約 40 分，成人約 SGD 28、兒童約 SGD 18）。</div><div class="tl-link"><a class="map-link" href="https://songfa.com.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0404" data-date="04/04" aria-labelledby="h-d0404">
+      <div class="day-head"><div class="day-icon" style="background:var(--magenta)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="18" width="32" height="24" rx="4" fill="#EF5080"/><path fill="#FFB732" d="M6 18l18-11l18 11z"/><rect x="19" y="28" width="10" height="14" fill="#FFF6E4"/><rect x="12" y="23" width="6" height="6" fill="#179B92"/><rect x="30" y="23" width="6" height="6" fill="#179B92"/></g></svg></div><div><p>Day 6・04/04（日）</p><h3 id="h-d0404">小印度＋甘榜格南＋烏節路採買</h3><p>飯店走路就到的繽紛街區，下午百貨補貨</p></div></div>
+      <ul class="tl">
+        <li class="must" data-map="House of Tan Teng Niah" data-name="小印度 Little India・陳東齡故居">
+          <div class="tl-time">09:30</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=House%20of%20Tan%20Teng%20Niah&amp;travelmode=transit" target="_blank" rel="noopener">小印度 Little India・陳東齡故居<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Little India – House of Tan Teng Niah</span><br>唸法：Tan Teng Niah 唸「TAN-teng-NYAH」<br>當地中文：小印度・陳東齡故居</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：彩虹色老屋超好拍，飯店走路就到，免費。</p>
+            <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
+            <div class="tl-desc">飯店步行即達！彩虹般鮮豔的印度富商故居、竹腳中心與花環攤位，免費街區漫步。週日早上人潮較少。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Sultan Mosque Singapore" data-name="甘榜格南・蘇丹回教堂＆哈芝巷">
+          <div class="tl-time">11:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sultan%20Mosque%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">甘榜格南・蘇丹回教堂＆哈芝巷<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Kampong Glam – Sultan Mosque &amp; Haji Lane</span><br>唸法：Kampong Glam 唸「KAHM-pong GLAHM」；Haji 唸「HAH-jee」<br>當地中文：甘榜格南・蘇丹回教堂＆哈芝巷</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：金色圓頂清真寺與彩繪巷弄，週末街區最熱鬧。</p>
+            <div class="tags"><span class="tag t-walk">步行約 15 分</span></div>
+            <div class="tl-desc">金色圓頂的蘇丹回教堂（非祈禱時段開放參觀，需著長袖長褲或借外袍）；旁邊哈芝巷滿牆彩繪塗鴉超適合親子拍照，午餐在阿拉伯街吃烤餅或馬來料理。</div><div class="tl-link"><a class="map-link" href="https://sultanmosque.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li class="must" data-map="ION Orchard Singapore" data-name="烏節路 Orchard Road（ION／高島屋）">
+          <div class="tl-time">14:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ION%20Orchard%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">烏節路 Orchard Road（ION／高島屋）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Orchard Road – ION Orchard / Takashimaya</span><br>當地中文：烏節路・ION／高島屋</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★☆☆</span> 推薦 3/5：百貨集中、冷氣足，補貨兼退稅；只逛街可縮短時間。</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 15 分</span></div>
+            <p class="tl-ride">搭乘：Bugis（DT14）搭藍線往 Bukit Panjang 方向，3 站到 Newton（DT11）；轉紅線往 Marina South Pier 方向，1 站到 Orchard（NS22）。</p>
+            <div class="tl-desc">百貨吹冷氣逛街，挑 2–3 間就好。超市可買斑蘭蛋糕、叻沙泡麵、肉骨茶包；單店滿 SGD 100 記得索取退稅單。</div>
+          </div>
+        </li>
+        <li data-map="Hotel Mi Rochor Singapore" data-name="回飯店整理行李・周邊晚餐">
+          <div class="tl-time">18:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Mi%20Rochor%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">回飯店整理行李・周邊晚餐<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span></div>
+            <p class="tl-jp"><span lang="en">英文：Hotel Mi Rochor</span><br>唸法：Rochor 唸「ROH-chor」<br>當地中文：米梧槽酒店</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 15 分</span></div>
+            <p class="tl-ride">搭乘：Orchard（NS22）搭紅線往 Jurong East 方向，1 站到 Newton（NS21）；轉藍線往 Expo 方向，2 站到 Rochor（DT13）。</p>
+            <div class="tl-desc">早點回飯店打包戰利品，把退稅單、護照收進隨身包。晚餐在小印度或武吉士附近解決。</div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    <article class="day-panel" id="d0405" data-date="04/05" aria-labelledby="h-d0405">
+      <div class="day-head"><div class="day-icon" style="background:var(--saffron)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFB732" d="M8 16h32l-3 28H11z"/><path fill="none" d="M17 20v-6q0-8 7-8t7 8v6"/><path fill="#EF5080" stroke-width="2" d="M24 36q-7-4-6-8q1-4 6-1q5-3 6 1q1 4-6 8z"/></g></svg></div><div><p>Day 7・04/05（一）</p><h3 id="h-d0405">退房回家・樟宜機場最後巡禮</h3><p>預留充足時間辦退稅，帶滿滿回憶回台北</p></div></div>
+      <ul class="tl">
+        <li class="must" data-map="Hotel Mi Rochor Singapore" data-name="早餐・最後確認行李・退房">
+          <div class="tl-time">09:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel%20Mi%20Rochor%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">早餐・最後確認行李・退房<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Check-out, Hotel Mi Rochor</span><br>當地中文：退房・米梧槽酒店</p>
+            <div class="tags"><span class="tag t-walk">步行約 3 分</span></div>
+            <div class="tl-desc">11:00 前退房；13:45 班機，建議 10:15 前出發最從容。</div>
+          </div>
+        </li>
+        <li data-map="Changi Airport Terminal 3" data-name="地鐵前往樟宜機場 T3">
+          <div class="tl-time">10:15</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Changi%20Airport%20Terminal%203&amp;travelmode=transit" target="_blank" rel="noopener">地鐵前往樟宜機場 T3<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Changi Airport Terminal 3</span><br>唸法：Changi 唸「CHAHNG-ee」<br>當地中文：樟宜機場第三航站</p>
+            <div class="tags"><span class="tag t-mrt">地鐵約 45 分</span></div>
+            <p class="tl-ride">搭乘：Rochor（DT13）搭藍線往 Expo 方向坐到終點 Expo（DT35）；轉綠線機場支線往 Changi Airport，1 站到 Changi Airport（CG2），依指標走到 T3。</p>
+            <div class="tl-desc">Rochor 搭藍線到 Expo，轉機場支線到 Changi Airport 站，約 40–50 分鐘。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Changi Airport Terminal 3" data-name="電子退稅（eTRS）＋華航報到">
+          <div class="tl-time">11:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Changi%20Airport%20Terminal%203&amp;travelmode=transit" target="_blank" rel="noopener">電子退稅（eTRS）＋華航報到<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：eTRS Self-Help Kiosk &amp; China Airlines Check-in</span><br>唸法：eTRS 逐字母唸「E-T-R-S」<br>當地中文：電子退稅自助機・華航報到</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">若有退稅品要託運，務必先在出境大廳 eTRS 自助機辦完再託運！接著到華航櫃檯報到（班機前 3 小時內辦好最安心）。</div><div class="tl-link"><a class="map-link" href="https://www.changiairport.com/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+          </div>
+        </li>
+        <li data-map="Bengawan Solo Changi Airport T3" data-name="管制區內逛逛・買斑蘭蛋糕">
+          <div class="tl-time">12:00</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bengawan%20Solo%20Changi%20Airport%20T3&amp;travelmode=transit" target="_blank" rel="noopener">管制區內逛逛・買斑蘭蛋糕<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
+            <p class="tl-jp"><span lang="en">英文：Bengawan Solo (Changi Airport T3)</span><br>唸法：Bengawan Solo 唸「beng-GAH-wahn SOH-loh」<br>當地中文：Bengawan Solo 斑蘭蛋糕</p>
+            <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：斑蘭戚風蛋糕是最經典的伴手禮，管制區內買得到。</p>
+            <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
+            <div class="tl-desc">Bengawan Solo 斑蘭戚風蛋糕是最經典伴手禮，帶上飛機剛好。登機前讓小孩在兒童遊戲區放電。</div>
+          </div>
+        </li>
+        <li class="must" data-map="Taiwan Taoyuan International Airport Terminal 1" data-name="CI754 起飛返台">
+          <div class="tl-time">13:45</div><div class="tl-rail"></div>
+          <div class="tl-body">
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Taiwan%20Taoyuan%20International%20Airport%20Terminal%201&amp;travelmode=transit" target="_blank" rel="noopener">CI754 起飛返台<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <p class="tl-jp"><span lang="en">英文：Taiwan Taoyuan International Airport Terminal 1</span><br>當地中文：桃園國際機場第一航廈</p>
+            <div class="tags"><span class="tag t-air">飛機 4h50m</span></div>
+            <div class="tl-desc">飛行約 4 小時 50 分，18:35 抵達桃園 T1，平安回家！</div>
+          </div>
+        </li>
+      </ul>
+    </article>
+    </div>
 
     <!-- 夜間點燈／限定活動／市集 -->
     <div class="card events-card">
@@ -694,7 +966,8 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
         <button class="tab-btn" type="button" role="tab" aria-selected="true" data-costtab="known">已知／已訂（TWD）</button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-costtab="estimate">景點票價參考（SGD）</button>
       </div>
-      <div class="tabbody" id="costBody"></div>
+      <div class="tabbody" id="cost-known"><div class="budget-list"><div class="budget-row"><div class="name">機票（一大一小）<span class="pending-tag">待填</span><small>中華航空 CI753＋CI754</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">住宿（6 晚）<span class="pending-tag">待填</span><small>米梧槽酒店 高級雙床房</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">景點門票預購<span class="pending-tag">待填</span><small>環球影城、濱海灣花園、Mandai 雙園套票</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">網卡 / eSIM<span class="pending-tag">待填</span><small>新加坡 7 天上網</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">旅遊平安險＋不便險<span class="pending-tag">待填</span><small>一大一小 7 天</small></div><div class="amt">TWD 0</div></div></div><div class="budget-total"><span>目前已知總額</span><b>TWD 0</b></div><p class="note">只記錄實際已付款金額，避免把估價當成已付費用。</p></div>
+      <div class="tabbody" id="cost-estimate" hidden><div class="rows"><div class="row-item"><span>濱海灣花園雙冷室<small>成人約 S$46／兒童 3–12 歲約 S$32</small></span><strong>約 S$78</strong></div><div class="row-item"><span>環球影城（非尖峰起價）<small>成人約 S$76／兒童 4–12 歲約 S$69</small></span><strong>約 S$145</strong></div><div class="row-item"><span>Mandai 雙園套票（河川＋夜間）<small>成人約 S$98／兒童 3–12 歲約 S$70</small></span><strong>約 S$168</strong></div><div class="row-item"><span>國家博物館<small>非居民成人約 S$20／6 歲以下免費</small></span><strong>約 S$20–35</strong></div><div class="row-item"><span>選配：OCBC Skyway<small>成人 S$14／兒童 S$10</small></span><strong>約 S$24</strong></div><div class="row-item"><span>選配：新加坡海洋館 Singapore Oceanarium<small>原 S.E.A. 海洋館，2025/7 改名擴建；舊價成人約 S$44／兒童約 S$33，新票價請查官網</small></span><strong>約 S$77 起</strong></div><div class="row-item"><span>選配：新加坡河遊船<small>成人約 S$28／兒童約 S$18</small></span><strong>約 S$46</strong></div></div><div class="row-total"><span>必去門票小計</span><b>約 S$411–426</b></div><p class="note">一大一小一組的參考價，為目前可查到的公開價格，不是 2027 年保證售價；環球影城依日期浮動。未含交通、餐飲、紀念品。</p><p class="note"><a class="map-link" href="https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html" target="_blank" rel="noopener">花園票價</a>　<a class="map-link" href="https://www.rwsentosa.com/en/attractions/universal-studios-singapore" target="_blank" rel="noopener">環球影城</a>　<a class="map-link" href="https://www.mandai.com/en/tickets-and-passes/promotions.html" target="_blank" rel="noopener">Mandai 套票</a></p></div>
     </div>
   </section>
 
@@ -733,9 +1006,18 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
     <button class="clear" id="clearAll" type="button">清除所有打勾</button>
   </section>
 
+  <section id="map">
+    <h2 class="sec-title"><span class="dot" style="background:var(--teal)"></span>行程地圖</h2>
+    <div class="card route-map">
+      <div id="routeMap" class="route-canvas" role="img" aria-label="行程地點地圖"></div>
+      <p class="route-cap">標記為約略位置，文字為行程日期與地點；同一地點多天出現會合併顯示。點標記可看當日時間與行程，導航請以 Google 地圖連結為準。</p>
+    </div>
+  </section>
+
   <footer>打勾與記帳紀錄只存在這台裝置的瀏覽器裡。票價、班次與演出時刻可能調整，出發前請再確認官方公告。</footer>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
   var S='stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
@@ -743,71 +1025,6 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
   var LINKICON='<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>';
   function mapHref(q){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=transit'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-  var ICON={
-    plane:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><path fill="#179B92" d="M26 26l-8 14h7l11-13z"/><path fill="#FFFFFF" d="M8 20h28q8 0 8 4t-8 4H14q-6 0-6-8z"/><path fill="#EF5080" d="M8 20l-3-10h6l7 10z"/></g></svg>',
-    tree:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><path fill="none" d="M24 42V20"/><path fill="#4CA66B" d="M24 20Q10 10 6 22q11-2 18-2zM24 20Q38 10 42 22q-11-2-18-2z"/><path fill="#EF5080" d="M24 20Q13 6 13 15q6 3 11 5zM24 20Q35 6 35 15q-6 3-11 5z"/><circle cx="24" cy="20" r="4.5" fill="#FFB732"/></g></svg>',
-    globe:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><circle cx="24" cy="22" r="14" fill="#179B92"/><path fill="#4CA66B" d="M16 15q6 2 8 6t-4 8q-6-2-6-8t2-6zM28 14q5 3 4 9t-6 4q-2-5 2-13z"/><path fill="#FFB732" d="M12 42h24l-4-6H16z"/><path fill="none" stroke="#EF5080" d="M8 28q16 6 32-8"/></g></svg>',
-    zoo:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><circle cx="14" cy="14" r="5" fill="#1D2E2C"/><circle cx="34" cy="14" r="5" fill="#1D2E2C"/><circle cx="24" cy="26" r="14" fill="#FFFFFF"/><ellipse cx="18" cy="24" rx="3.5" ry="4.5" fill="#1D2E2C"/><ellipse cx="30" cy="24" rx="3.5" ry="4.5" fill="#1D2E2C"/><circle cx="18" cy="23" r="1" fill="#FFFFFF" stroke="none"/><circle cx="30" cy="23" r="1" fill="#FFFFFF" stroke="none"/><path fill="#EF5080" d="M21 30h6l-3 3.5z"/></g></svg>',
-    culture:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><rect x="8" y="18" width="32" height="24" rx="4" fill="#EF5080"/><path fill="#FFB732" d="M6 18l18-11l18 11z"/><rect x="19" y="28" width="10" height="14" fill="#FFF6E4"/><rect x="12" y="23" width="6" height="6" fill="#179B92"/><rect x="30" y="23" width="6" height="6" fill="#179B92"/></g></svg>',
-    merlion:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><path fill="#FFB732" d="M12 26q-4-8 2-14q5-4 10-2q5-2 10 2q6 6 2 14z"/><circle cx="24" cy="24" r="9" fill="#FFFFFF"/><circle cx="21" cy="22" r="1.5" fill="#1D2E2C" stroke="none"/><circle cx="27" cy="22" r="1.5" fill="#1D2E2C" stroke="none"/><path fill="#EF5080" d="M22 26h4l-2 2.5z"/><path fill="#179B92" d="M6 38q9-4 18 0t18 0v6H6z"/></g></svg>',
-    bag:'<svg viewBox="0 0 48 48" aria-hidden="true"><g '+S+'><path fill="#FFB732" d="M8 16h32l-3 28H11z"/><path fill="none" d="M17 20v-6q0-8 7-8t7 8v6"/><path fill="#EF5080" stroke-width="2" d="M24 36q-7-4-6-8q1-4 6-1q5-3 6 1q1 4-6 8z"/></g></svg>'
-  };
-
-  /* 7 天相鄰顏色錯開：teal → magenta → saffron → jade → teal → magenta → saffron */
-  var DAYS=[
-    {d:'03/30',w:'二',n:30,title:'抵達獅城＋星耀樟宜＋老巴剎',sub:'機場室內瀑布開啟旅程，晚上大啖沙嗲',icon:'plane',bg:'--teal',stops:[
-      {t:'12:35',name:'抵達樟宜機場 T3',desc:'出發前 3 天內填妥 SG Arrival Card，可走自動通關。領行李後沿連通道前往星耀樟宜，大件行李可先寄放在 Jewel 行李寄存處或直接推著逛。',map:'Changi Airport Terminal 3',tags:[['air','CI753 抵達']]},
-      {t:'13:15',name:'星耀樟宜 Jewel（雨漩渦瀑布）',must:1,desc:'40 公尺室內瀑布與森林谷免費參觀！在 B2 美食街吃午餐；頂樓星空花園（Canopy Park）成人約 SGD 8、兒童約 SGD 6，視體力加購。',map:'Jewel Changi Airport',info:'https://www.jewelchangiairport.com/',tags:[['walk','步行約 8 分']]},
-      {t:'15:00',name:'地鐵前往米梧槽酒店 Check-in',must:1,desc:'樟宜機場站搭綠線（CG 支線）往 Expo，轉藍線 Downtown Line 到 Rochor 站，約 40–50 分鐘。7 歲以下兒童搭地鐵免費。入住後先補水休息。',map:'Hotel Mi Rochor Singapore',tags:[['mrt','地鐵約 45 分'],['walk','步行約 3 分']]},
-      {t:'17:30',name:'武吉士街・白沙浮廣場散步',flex:'視體力',desc:'飯店步行約 8 分鐘，順便買明天的水果與零食，熟悉周邊。',map:'Bugis Street Singapore',tags:[['walk','步行約 8 分']]},
-      {t:'19:00',name:'老巴剎沙嗲街晚餐',must:1,desc:'藍線至 Downtown 站步行約 4 分鐘。晚上 7 點後 Boon Tat Street 封街變身露天沙嗲夜市，點綜合沙嗲配甘蔗汁超有氣氛！',map:'Lau Pa Sat Singapore',info:'https://www.laupasat.sg/',tags:[['mrt','地鐵藍線 10 分'],['walk','步行約 4 分']]}
-    ]},
-    {d:'03/31',w:'三',n:31,title:'魚尾獅＋濱海灣花園＋雙燈光秀',sub:'早上拍明信片地標，下午躲進冷室，晚上連看兩場秀',icon:'tree',bg:'--magenta',stops:[
-      {t:'09:00',name:'魚尾獅公園 Merlion Park',must:1,desc:'早上順光、人少，拍經典「接水」借位照，對岸就是金沙酒店。免費開放。搭藍線到 Downtown 站或紅綠線到 Raffles Place 站步行約 8 分。',map:'Merlion Park Singapore',info:'https://www.visitsingapore.com/see-do-singapore/recreation-leisure/viewpoints/merlion-park/',tags:[['mrt','地鐵約 10 分'],['walk','步行約 8 分']]},
-      {t:'10:00',name:'沿海灣步道走到金沙・螺旋橋',desc:'經濱海藝術中心「榴槤殼」與螺旋橋散步到金沙，公共空間免費。太熱就提早進 The Shoppes 商場吹冷氣。',map:'Helix Bridge Singapore',tags:[['walk','步行約 20 分']]},
-      {t:'11:30',name:'金沙購物中心美食廣場午餐',desc:'The Shoppes B2 美食街有冷氣，推薦海南雞飯或肉骨茶，正午讓小孩休息避曬。',map:'Rasapura Masters Marina Bay Sands',tags:[['walk','步行約 5 分']]},
-      {t:'13:30',name:'濱海灣花園雙冷室（花穹＋雲霧林）',must:1,desc:'冷室約 23–25°C，最熱時段躲進來剛好；雲霧林一進門就是 35 公尺室內瀑布，兩館各抓 1–1.5 小時。外國旅客套票成人約 SGD 46、兒童（3–12）約 SGD 32（依特展浮動），先買電子票掃碼入園，並確認當日非維護休館日。',map:'Gardens by the Bay Cloud Forest',info:'https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html',tags:[['walk','經天橋步行約 10 分']]},
-      {t:'17:30',name:'OCBC Skyway 空中步道',flex:'視時間',desc:'走在 22 公尺高的擎天樹之間看夕陽。成人約 SGD 14、兒童（3–12）約 SGD 10；遇雨或雷電暫停。也可直接在樹叢下野餐休息等燈光秀。',map:'OCBC Skyway',tags:[['walk','步行約 5 分']]},
-      {t:'19:45',name:'花園狂想曲燈光秀（Supertree Grove）',must:1,desc:'免費、約 15 分鐘。19:30 前找好樹下位置，坐著或躺著仰望最舒服。',map:'Supertree Grove Gardens by the Bay',info:'https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/garden-rhapsody.html',tags:[['walk','步行約 2 分']]},
-      {t:'21:00',name:'金沙「幻彩生輝」水舞光影秀',flex:'視體力',desc:'看完擎天樹後穿過金沙購物中心到戶外水岸廣場，接上 21:00 免費水舞秀（約 15 分）。看完從 Bayfront 站搭藍線直達 Rochor，回飯店超方便。',map:'Event Plaza Marina Bay Sands',info:'https://www.marinabaysands.com/attractions/spectra.html',tags:[['walk','步行約 12 分'],['mrt','地鐵藍線 12 分']]}
-    ]},
-    {d:'04/01',w:'四',n:1,title:'聖淘沙・環球影城全日',sub:'把整天留給孩子最期待的主題樂園',icon:'globe',bg:'--saffron',stops:[
-      {t:'09:00',name:'前往怡豐城 VivoCity 轉聖淘沙捷運',must:1,desc:'Rochor 搭藍線至 Little India 轉紫線到 HarbourFront（約 25 分），上 VivoCity 3 樓搭 Sentosa Express 到 Resorts World 站，刷卡即可進島。',map:'VivoCity Sentosa Express Station',tags:[['mrt','地鐵約 25 分'],['mono','聖淘沙捷運 5 分']]},
-      {t:'10:00',name:'新加坡環球影城 Universal Studios',must:1,desc:'週四平日人比週末少。先衝熱門設施（變形金剛 3D、侏羅紀、小小兵樂園），再慢慢逛。門票依日期浮動，非尖峰起價成人約 SGD 76、兒童（4–12）約 SGD 69；購票前查好身高限制與設施維修公告。',map:'Universal Studios Singapore',info:'https://www.rwsentosa.com/en/attractions/universal-studios-singapore',tags:[['walk','步行約 3 分']]},
-      {t:'12:00',name:'園區內午餐',desc:'錯開 11:30–13:00 尖峰，可提早或晚點吃，排隊時間差很多。',map:'Universal Studios Singapore',tags:[['walk','園內步行']]},
-      {t:'16:00',name:'S.E.A. 海洋館',flex:'視體力',desc:'若提早出園就在隔壁，超巨型海底觀景窗讓小孩看到入迷（成人約 SGD 44、兒童約 SGD 33）。累了就跳過，不硬塞付費景點。',map:'S.E.A. Aquarium Singapore',info:'https://www.rwsentosa.com/en/attractions/sea-aquarium',tags:[['walk','步行約 4 分']]},
-      {t:'18:30',name:'回 VivoCity 晚餐後返回飯店',desc:'搭聖淘沙捷運出島（出島免費），在 VivoCity 美食街吃晚餐，再搭紫線轉藍線回飯店早點休息，明天是動物園日。',map:'VivoCity Singapore',tags:[['mono','聖淘沙捷運 5 分'],['mrt','地鐵約 25 分']]}
-    ]},
-    {d:'04/02',w:'五',n:2,title:'萬態野生動物世界（河川生態園＋夜間動物園）',sub:'看大熊貓、坐遊船，天黑再搭遊園車探險',icon:'zoo',bg:'--jade',stops:[
-      {t:'09:30',name:'睡飽飽・亞坤咖椰吐司早餐',desc:'昨天玩了一整天，今天早上不趕！步行到 Bugis 吃「咖椰吐司＋半熟蛋＋美祿」國民早餐。',map:'Ya Kun Kaya Toast Bugis Junction',tags:[['walk','步行約 8 分']]},
-      {t:'12:30',name:'地鐵＋Mandai 接駁車前往園區',desc:'搭地鐵至 Khatib 站（NS14），轉乘 Mandai Khatib Shuttle 接駁車直達園區（約 15–20 分，約每 15 分一班，7 歲以上單程約 SGD 2.5）。別搭成繞路的一般公車。',map:'Khatib MRT Station',info:'https://www.mandai.com/en/plan-your-visit/getting-to-and-around/getting-to-mandai-wildlife-reserve.html',tags:[['mrt','地鐵約 40 分'],['bus','Mandai 接駁車 15 分']]},
-      {t:'13:30',name:'河川生態園 River Wonders',must:1,desc:'大部分步道有遮蔽，不怕午後雷雨。看大熊貓、海牛館，還能搭亞馬遜河探索船（有身高限制，以現場公告為準）。建議買「河川生態園＋夜間動物園」雙園套票（目前參考成人約 SGD 98、兒童約 SGD 70），購票前確認可同日使用。',map:'River Wonders Singapore',info:'https://www.mandai.com/en/river-wonders.html',tags:[['walk','步行約 3 分']]},
-      {t:'17:30',name:'園區內晚餐・休息',desc:'在夜間動物園入口旁餐廳吃晚餐，讓小孩充電、補水，等天黑入園。',map:'Night Safari Singapore',tags:[['walk','步行約 5 分']]},
-      {t:'19:15',name:'夜間野生動物園 Night Safari',must:1,desc:'全球首座夜間動物園！先搭遊園車看夜行動物，再看「夜晚的精靈」動物秀（座位需提前上官網預約）。單買成人約 SGD 58、兒童約 SGD 41，以官網為準。',map:'Night Safari Singapore',info:'https://www.mandai.com/en/night-safari.html',tags:[['walk','步行約 1 分']]},
-      {t:'21:30',name:'接駁車轉地鐵回飯店',desc:'小孩通常已經很睏，回程約 60 分鐘。若太累，可在園區排 Grab（選 GrabFamily 有兒童座椅）直接回飯店。',map:'Hotel Mi Rochor Singapore',tags:[['bus','Mandai 接駁車 15 分'],['mrt','地鐵約 40 分']]}
-    ]},
-    {d:'04/03',w:'六',n:3,title:'牛車水＋國家博物館＋克拉碼頭',sub:'熟食中心吃美食、冷氣博物館避暑，傍晚河畔散步',icon:'merlion',bg:'--teal',stops:[
-      {t:'10:00',name:'牛車水 Chinatown・佛牙寺龍華院',must:1,desc:'藍線直達 Chinatown 站。逛寶塔街買伴手禮、參觀免費開放的佛牙寺（大殿需著過膝衣物，門口可借沙龍）。',map:'Buddha Tooth Relic Temple Singapore',info:'https://www.btrts.org.sg/',tags:[['mrt','地鐵藍線 8 分'],['walk','步行約 5 分']]},
-      {t:'11:30',name:'麥士威熟食中心午餐（天天海南雞飯）',must:1,desc:'佛牙寺正對面！天天海南雞飯、老伴豆花、金華魚片米粉。週六人多，11:30 前到可少排隊；記得帶現金與面紙。',map:'Maxwell Food Centre',tags:[['walk','步行約 2 分']]},
-      {t:'13:30',name:'新加坡國家博物館',flex:'視情況',desc:'最熱的下午躲進冷氣博物館，互動展區小孩也看得下去（每日 10:00–19:00；非居民成人約 SGD 20、6 歲以下免費）。停留 1.5–2 小時。',map:'National Museum of Singapore',info:'https://www.nhb.gov.sg/nationalmuseum/plan-your-visit/visitor-information/admissions',tags:[['mrt','地鐵約 10 分'],['walk','步行約 6 分']]},
-      {t:'16:00',name:'福康寧公園散步',flex:'可彈性跳過',desc:'就在博物館後方，綠意與殖民時期建築，傍晚涼一點適合走走。',map:'Fort Canning Park',tags:[['walk','步行約 5 分']]},
-      {t:'17:30',name:'克拉碼頭河畔・松發肉骨茶晚餐',must:1,desc:'彩色倉庫街傍晚超好拍。晚餐吃必比登推薦「松發肉骨茶」（胡椒排骨湯可續），小孩可點滷豬腳或青菜。可自費搭新加坡河遊船（約 40 分，成人約 SGD 28、兒童約 SGD 18）。',map:'Song Fa Bak Kut Teh Clarke Quay',info:'https://songfa.com.sg/',tags:[['walk','步行約 10 分']]}
-    ]},
-    {d:'04/04',w:'日',n:4,title:'小印度＋甘榜格南＋烏節路採買',sub:'飯店走路就到的繽紛街區，下午百貨補貨',icon:'culture',bg:'--magenta',stops:[
-      {t:'09:30',name:'小印度 Little India・陳東齡故居',must:1,desc:'飯店步行即達！彩虹般鮮豔的印度富商故居、竹腳中心與花環攤位，免費街區漫步。週日早上人潮較少。',map:'House of Tan Teng Niah',tags:[['walk','步行約 8 分']]},
-      {t:'11:00',name:'甘榜格南・蘇丹回教堂＆哈芝巷',must:1,desc:'金色圓頂的蘇丹回教堂（非祈禱時段開放參觀，需著長袖長褲或借外袍）；旁邊哈芝巷滿牆彩繪塗鴉超適合親子拍照，午餐在阿拉伯街吃烤餅或馬來料理。',map:'Sultan Mosque Singapore',info:'https://sultanmosque.sg/',tags:[['walk','步行約 15 分']]},
-      {t:'14:00',name:'烏節路 Orchard Road（ION／高島屋）',must:1,desc:'百貨吹冷氣逛街，挑 2–3 間就好。超市可買斑蘭蛋糕、叻沙泡麵、肉骨茶包；單店滿 SGD 100 記得索取退稅單。',map:'ION Orchard Singapore',tags:[['mrt','地鐵約 15 分']]},
-      {t:'18:00',name:'回飯店整理行李・周邊晚餐',flex:'視體力',desc:'早點回飯店打包戰利品，把退稅單、護照收進隨身包。晚餐在小印度或武吉士附近解決。',map:'Hotel Mi Rochor Singapore',tags:[['mrt','地鐵約 15 分']]}
-    ]},
-    {d:'04/05',w:'一',n:5,title:'退房回家・樟宜機場最後巡禮',sub:'預留充足時間辦退稅，帶滿滿回憶回台北',icon:'bag',bg:'--saffron',stops:[
-      {t:'09:00',name:'早餐・最後確認行李・退房',must:1,desc:'11:00 前退房；13:45 班機，建議 10:15 前出發最從容。',map:'Hotel Mi Rochor Singapore',tags:[['walk','步行約 3 分']]},
-      {t:'10:15',name:'地鐵前往樟宜機場 T3',desc:'Rochor 搭藍線到 Expo，轉機場支線到 Changi Airport 站，約 40–50 分鐘。',map:'Changi Airport Terminal 3',tags:[['mrt','地鐵約 45 分']]},
-      {t:'11:00',name:'電子退稅（eTRS）＋華航報到',must:1,desc:'若有退稅品要託運，務必先在出境大廳 eTRS 自助機辦完再託運！接著到華航櫃檯報到（班機前 3 小時內辦好最安心）。',map:'Changi Airport Terminal 3',info:'https://www.changiairport.com/',tags:[['walk','步行約 5 分']]},
-      {t:'12:00',name:'管制區內逛逛・買斑蘭蛋糕',desc:'Bengawan Solo 斑蘭戚風蛋糕是最經典伴手禮，帶上飛機剛好。登機前讓小孩在兒童遊戲區放電。',map:'Bengawan Solo Changi Airport T3',tags:[['walk','步行約 5 分']]},
-      {t:'13:45',name:'CI754 起飛返台',must:1,desc:'飛行約 4 小時 50 分，18:35 抵達桃園 T1，平安回家！',map:'Taiwan Taoyuan International Airport Terminal 1',tags:[['air','飛機 4h50m']]}
-    ]}
-  ];
 
   var LISTS={
     todo:{title:'訂位與行前確認',groups:[{items:[
@@ -863,82 +1080,88 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
   }
   tick();setInterval(tick,30000);
 
-  /* ---------- 每日行程切換＋單軌小列車 ---------- */
-  var tabs=document.getElementById('dayTabs'),panel=document.getElementById('dayPanel'),cur=0;
-  var MONO_SVG='<svg viewBox="0 0 64 30" width="52" height="24" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFB732" d="M6 6h44q10 0 10 10t-10 10H6q-4 0-4-4V10q0-4 4-4z"/><path fill="none" stroke="#EF5080" stroke-width="3" d="M3 20h55"/><g fill="#FFFFFF" stroke-width="2"><circle cx="14" cy="14" r="4"/><circle cx="26" cy="14" r="4"/><circle cx="38" cy="14" r="4"/></g><path fill="#179B92" d="M50 10q6 1 7 6h-7z"/></g></svg>';
-  tabs.innerHTML=DAYS.map(function(d,i){
-    var mLabel=d.n>=30?'3 月':'4 月';
-    return '<button class="day-btn" type="button" role="tab" id="tab'+i+'" aria-controls="dayPanel" data-i="'+i+'"><small>'+mLabel+'</small><b>'+d.n+'</b><small>週'+d.w+'</small></button>';
-  }).join('')+'<div class="day-rail" id="dayRail" aria-hidden="true"></div><div class="day-mono" id="dayMono" aria-hidden="true">'+MONO_SVG+'</div>';
-
-  var dayBtns=tabs.querySelectorAll('.day-btn'),dayRail=document.getElementById('dayRail'),dayMono=document.getElementById('dayMono');
-  function layoutMono(i){
-    var first=dayBtns[0],last=dayBtns[dayBtns.length-1],btn=dayBtns[i];
-    var railLeft=first.offsetLeft+first.offsetWidth/2;
-    var railRight=last.offsetLeft+last.offsetWidth/2;
-    dayRail.style.left=railLeft+'px';
-    dayRail.style.width=Math.max(0,railRight-railLeft)+'px';
-    dayMono.style.left=(btn.offsetLeft+btn.offsetWidth/2)+'px';
+  /* ---------- 每日行程：日期按鈕標示目前看到的那一天 ---------- */
+  var dayLinks=document.querySelectorAll('#dayTabs .day-btn');
+  function markDay(id){
+    Array.prototype.forEach.call(dayLinks,function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false')});
   }
-  function renderDay(i,animate){
-    cur=i;var d=DAYS[i];
-    Array.prototype.forEach.call(dayBtns,function(b,k){
-      b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;
-    });
-    panel.setAttribute('aria-labelledby','tab'+i);
-    panel.innerHTML='<div class="day-head"><div class="day-icon" style="background:var('+d.bg+')">'+ICON[d.icon]+'</div><div><p>Day '+(i+1)+'・'+d.d+'（'+d.w+'）</p><h3>'+esc(d.title)+'</h3><p>'+esc(d.sub)+'</p></div></div>'+
-      '<ul class="tl">'+d.stops.map(function(s){
-        var nameHtml='<a class="map-link" href="'+mapHref(s.map)+'" target="_blank" rel="noopener">'+esc(s.name)+PIN+'</a>';
-        var infoHtml=s.info?('<div class="tl-link"><a class="map-link" href="'+esc(s.info)+'" target="_blank" rel="noopener">'+LINKICON+'參考資訊</a></div>'):'';
-        var badgeHtml=(s.must?'<span class="must-tag">必去</span>':'')+(s.flex?'<span class="flex-tag">'+esc(s.flex)+'</span>':'');
-        return '<li'+(s.must?' class="must"':'')+'><div class="tl-time">'+esc(s.t)+'</div><div class="tl-rail"></div><div class="tl-body"><div class="tl-name">'+nameHtml+badgeHtml+'</div><div class="tags">'+
-          s.tags.map(function(t){return '<span class="tag t-'+t[0]+'">'+esc(t[1])+'</span>'}).join('')+'</div><div class="tl-desc">'+esc(s.desc)+'</div>'+infoHtml+'</div></li>';
-      }).join('')+'</ul>';
-    if(animate){panel.classList.remove('pop');void panel.offsetWidth;panel.classList.add('pop')}
-    layoutMono(i);
-    if(animate&&dayBtns[i].scrollIntoView){try{dayBtns[i].scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)markDay(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('.day-panel[data-date]'),function(p){io.observe(p)});
   }
-  window.addEventListener('resize',function(){layoutMono(cur)});
-  tabs.addEventListener('click',function(e){
-    var b=e.target.closest('.day-btn');if(b)renderDay(+b.dataset.i,true);
-  });
-  tabs.addEventListener('keydown',function(e){
-    var n;
-    if(e.key==='ArrowRight')n=(cur+1)%DAYS.length;
-    else if(e.key==='ArrowLeft')n=(cur+DAYS.length-1)%DAYS.length;
-    else return;
-    e.preventDefault();renderDay(n,true);dayBtns[n].focus();
-  });
-  var firstDay=0,nowT=Date.now();
+  var nowT=Date.now(),firstDay=0;
   if(nowT>=START&&nowT<END)firstDay=Math.min(6,Math.floor((nowT-START)/864e5));
-  renderDay(firstDay,false);
+  markDay(document.querySelectorAll('.day-panel[data-date]')[firstDay].id);
+
+  /* ---------- 行程地圖（Leaflet + OpenStreetMap，約略位置） ---------- */
+  var GEO={
+    'Changi Airport Terminal 3':{p:[1.3557,103.9866],s:'樟宜 T3'},
+    'Jewel Changi Airport':{p:[1.3602,103.9894],s:'星耀樟宜'},
+    'Bengawan Solo Changi Airport T3':{p:[1.3557,103.9866],s:'樟宜 T3'},
+    'Hotel Mi Rochor Singapore':{p:[1.3029,103.8517],s:'飯店'},
+    'Bugis Street Singapore':{p:[1.3008,103.8549],s:'武吉士'},
+    'Ya Kun Kaya Toast Bugis Junction':{p:[1.2995,103.8556],s:'亞坤'},
+    'Lau Pa Sat Singapore':{p:[1.2806,103.8504],s:'老巴剎'},
+    'Merlion Park Singapore':{p:[1.2868,103.8545],s:'魚尾獅'},
+    'Helix Bridge Singapore':{p:[1.2876,103.8604],s:'螺旋橋'},
+    'Rasapura Masters Marina Bay Sands':{p:[1.2836,103.8594],s:'金沙美食'},
+    'Event Plaza Marina Bay Sands':{p:[1.2856,103.8589],s:'幻彩生輝'},
+    'Gardens by the Bay Cloud Forest':{p:[1.2841,103.8659],s:'雙冷室'},
+    'OCBC Skyway':{p:[1.2816,103.8636],s:'擎天樹'},
+    'Supertree Grove Gardens by the Bay':{p:[1.2816,103.8636],s:'擎天樹'},
+    'VivoCity Sentosa Express Station':{p:[1.2645,103.8221],s:'VivoCity'},
+    'VivoCity Singapore':{p:[1.2645,103.8221],s:'VivoCity'},
+    'Universal Studios Singapore':{p:[1.254,103.8238],s:'環球影城'},
+    'Singapore Oceanarium':{p:[1.2581,103.8196],s:'海洋館'},
+    'Khatib MRT Station':{p:[1.4173,103.833],s:'Khatib'},
+    'River Wonders Singapore':{p:[1.4037,103.7896],s:'河川生態園'},
+    'Night Safari Singapore':{p:[1.4021,103.788],s:'夜間動物園'},
+    'Buddha Tooth Relic Temple Singapore':{p:[1.2815,103.8443],s:'佛牙寺'},
+    'Maxwell Food Centre':{p:[1.2803,103.8449],s:'麥士威'},
+    'National Museum of Singapore':{p:[1.2966,103.8485],s:'國家博物館'},
+    'Fort Canning Park':{p:[1.2948,103.8462],s:'福康寧'},
+    'Song Fa Bak Kut Teh Clarke Quay':{p:[1.2889,103.8473],s:'克拉碼頭'},
+    'House of Tan Teng Niah':{p:[1.3091,103.8518],s:'陳東齡故居'},
+    'Sultan Mosque Singapore':{p:[1.3022,103.859],s:'蘇丹回教堂'},
+    'ION Orchard Singapore':{p:[1.304,103.8318],s:'烏節路'}
+  };
+  var mapEl=document.getElementById('routeMap');
+  function initMap(){
+    if(typeof L==='undefined'){mapEl.innerHTML='<p class="note map-fallback">地圖載入失敗（需要網路連線）。</p>';return}
+    var m=L.map(mapEl,{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+    var where={},order=[];
+    Array.prototype.forEach.call(document.querySelectorAll('.day-panel[data-date]'),function(day){
+      var dd=day.getAttribute('data-date');
+      Array.prototype.forEach.call(day.querySelectorAll('li[data-map]'),function(li){
+        var g=GEO[li.getAttribute('data-map')];if(!g)return;
+        var k=g.p.join();
+        if(!where[k]){where[k]={p:g.p,s:g.s,dates:[],items:[]};order.push(k)}
+        var w=where[k];
+        if(w.dates.indexOf(dd)<0)w.dates.push(dd);
+        w.items.push('<b>'+dd+' '+esc(li.querySelector('.tl-time').textContent)+'</b> '+esc(li.getAttribute('data-name')));
+      });
+    });
+    var pts=[];
+    order.forEach(function(k){
+      var w=where[k];pts.push(w.p);
+      L.circleMarker(w.p,{radius:7,color:'#1D2E2C',weight:3,fillColor:'#FFB732',fillOpacity:1})
+        .bindTooltip(esc(w.dates.join('・')+' '+w.s),{permanent:true,direction:'right',offset:[10,0],className:'map-label'})
+        .bindPopup(w.items.join('<br>'))
+        .addTo(m);
+    });
+    m.fitBounds(pts,{padding:[24,24]});
+  }
+  initMap();
 
   /* ---------- 行前費用分頁 ---------- */
-  var COST={
-    known:'<div class="budget-list">'+
-      '<div class="budget-row"><div class="name">機票（一大一小）<span class="pending-tag">待填</span><small>中華航空 CI753＋CI754</small></div><div class="amt">TWD 0</div></div>'+
-      '<div class="budget-row"><div class="name">住宿（6 晚）<span class="pending-tag">待填</span><small>米梧槽酒店 高級雙床房</small></div><div class="amt">TWD 0</div></div>'+
-      '<div class="budget-row"><div class="name">景點門票預購<span class="pending-tag">待填</span><small>環球影城、濱海灣花園、Mandai 雙園套票</small></div><div class="amt">TWD 0</div></div>'+
-      '<div class="budget-row"><div class="name">網卡 / eSIM<span class="pending-tag">待填</span><small>新加坡 7 天上網</small></div><div class="amt">TWD 0</div></div>'+
-      '<div class="budget-row"><div class="name">旅遊平安險＋不便險<span class="pending-tag">待填</span><small>一大一小 7 天</small></div><div class="amt">TWD 0</div></div>'+
-      '</div><div class="budget-total"><span>目前已知總額</span><b>TWD 0</b></div>'+
-      '<p class="note">只記錄實際已付款金額，避免把估價當成已付費用。</p>',
-    estimate:'<div class="rows">'+
-      '<div class="row-item"><span>濱海灣花園雙冷室<small>成人約 S$46／兒童 3–12 歲約 S$32</small></span><strong>約 S$78</strong></div>'+
-      '<div class="row-item"><span>環球影城（非尖峰起價）<small>成人約 S$76／兒童 4–12 歲約 S$69</small></span><strong>約 S$145</strong></div>'+
-      '<div class="row-item"><span>Mandai 雙園套票（河川＋夜間）<small>成人約 S$98／兒童 3–12 歲約 S$70</small></span><strong>約 S$168</strong></div>'+
-      '<div class="row-item"><span>國家博物館<small>非居民成人約 S$20／6 歲以下免費</small></span><strong>約 S$20–35</strong></div>'+
-      '<div class="row-item"><span>選配：OCBC Skyway<small>成人 S$14／兒童 S$10</small></span><strong>約 S$24</strong></div>'+
-      '<div class="row-item"><span>選配：S.E.A. 海洋館<small>成人約 S$44／兒童約 S$33</small></span><strong>約 S$77</strong></div>'+
-      '<div class="row-item"><span>選配：新加坡河遊船<small>成人約 S$28／兒童約 S$18</small></span><strong>約 S$46</strong></div>'+
-      '</div><div class="row-total"><span>必去門票小計</span><b>約 S$411–426</b></div>'+
-      '<p class="note">一大一小一組的參考價，為目前可查到的公開價格，不是 2027 年保證售價；環球影城依日期浮動。未含交通、餐飲、紀念品。</p>'+
-      '<p class="note"><a class="map-link" href="https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html" target="_blank" rel="noopener">花園票價</a>　<a class="map-link" href="https://www.rwsentosa.com/en/attractions/universal-studios-singapore" target="_blank" rel="noopener">環球影城</a>　<a class="map-link" href="https://www.mandai.com/en/tickets-and-passes/promotions.html" target="_blank" rel="noopener">Mandai 套票</a></p>'
-  };
-  var costBody=document.getElementById('costBody'),costBtns=document.querySelectorAll('[data-costtab]');
+  var costBtns=document.querySelectorAll('[data-costtab]');
   function renderCost(which){
-    costBody.innerHTML=COST[which];
-    Array.prototype.forEach.call(costBtns,function(b){b.setAttribute('aria-selected',String(b.dataset.costtab===which))});
+    Array.prototype.forEach.call(costBtns,function(b){
+      var on=b.dataset.costtab===which;
+      b.setAttribute('aria-selected',String(on));
+      document.getElementById('cost-'+b.dataset.costtab).hidden=!on;
+    });
   }
   Array.prototype.forEach.call(costBtns,function(b){b.addEventListener('click',function(){renderCost(b.dataset.costtab)})});
   renderCost('known');
@@ -1034,16 +1257,6 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
     clr.textContent='已清除';
     setTimeout(function(){clr.textContent='清除所有打勾'},1500);
   });
-})();
-</script>
-
-<script>
-(function(){
-  var h=document.getElementById('top');
-  if(!h||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es){
-    es.forEach(function(e){h.classList.toggle('hz-paused',!e.isIntersecting)});
-  }).observe(h);
 })();
 </script>
 
