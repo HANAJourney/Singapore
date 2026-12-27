@@ -559,6 +559,11 @@ body{color:var(--ink)}
 .bar i{background:linear-gradient(90deg,var(--teal-deep),var(--jade))}
 footer .updated{color:var(--teal-deep)}
 :focus-visible{outline-color:var(--teal-deep)}
+
+/* 導覽目前位置高亮（scrollspy） */
+section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 14px)}
+.nav a[aria-current="true"]{background:linear-gradient(135deg,#A82C42,var(--coral-deep));color:#fff;
+  border-color:transparent;box-shadow:0 6px 16px rgba(201,58,80,.35)}
 </style>
 </head>
 <body>
@@ -1337,6 +1342,51 @@ footer .updated{color:var(--teal-deep)}
   var nowT=Date.now(),firstDay=0;
   if(nowT>=START&&nowT<END)firstDay=Math.min(6,Math.floor((nowT-START)/864e5));
   markDay(document.querySelectorAll('.day-panel[data-date]')[firstDay].id);
+
+  /* ---------- 主導覽 scrollspy：目前章節高亮 ---------- */
+  var navIn=document.querySelector('.nav-in');
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.nav-in a[href^="#"]'));
+  var navSecs=navLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+  var navLockUntil=0;
+  function markNav(id){
+    navLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+      if(on&&navIn){
+        var target=a.offsetLeft-(navIn.clientWidth-a.offsetWidth)/2;
+        navIn.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+      }
+    });
+  }
+  function updateNav(){
+    if(Date.now()<navLockUntil)return;
+    var doc=document.documentElement;
+    if(window.scrollY+window.innerHeight>=doc.scrollHeight-2){markNav(navSecs[navSecs.length-1].id);return;}
+    var probe=window.scrollY+72+14,current=navSecs[0];
+    navSecs.forEach(function(sec){if(sec.getBoundingClientRect().top+window.scrollY<=probe)current=sec;});
+    markNav(current.id);
+  }
+  var navTick=false;
+  window.addEventListener('scroll',function(){
+    if(navTick)return;navTick=true;
+    requestAnimationFrame(function(){navTick=false;updateNav();});
+  },{passive:true});
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      navLockUntil=Date.now()+1000;
+      markNav(a.getAttribute('href').slice(1));
+    });
+  });
+  function navFromHash(){
+    var id=(location.hash||'').slice(1);
+    if(id&&document.getElementById(id)&&navLinks.some(function(a){return a.getAttribute('href')==='#'+id})){
+      navLockUntil=Date.now()+600;markNav(id);return true;
+    }
+    return false;
+  }
+  window.addEventListener('hashchange',function(){if(!navFromHash())updateNav();});
+  if(!navFromHash())updateNav();
+  window.addEventListener('load',function(){if(!navFromHash())updateNav();});
 
   /* ---------- 行程地圖（Leaflet + OpenStreetMap，約略位置） ---------- */
   var GEO={
