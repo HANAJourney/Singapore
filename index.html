@@ -564,6 +564,24 @@ footer .updated{color:var(--teal-deep)}
 section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 14px)}
 .nav a[aria-current="true"]{background:linear-gradient(135deg,#A82C42,var(--coral-deep));color:#fff;
   border-color:transparent;box-shadow:0 6px 16px rgba(201,58,80,.35)}
+
+/* 計程車與匯率 */
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.money-grid{grid-template-columns:1fr}}
+.money-box{background:#fff;border:2px solid rgba(15,111,106,.55);border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(120,90,60,.14)}
+.money-box.alt{background:#FFFBF2;border-color:rgba(201,58,80,.55)}
+.money-box h3{font-size:19px;margin:0 0 8px;color:#0F6F6A}
+.money-box.alt h3{color:#C93A50}
+.money-box p,.money-box li{font-size:15px;line-height:1.7;color:var(--ink)}
+.money-box ul{margin:6px 0 0;padding-left:20px}
+.money-box li{margin:4px 0}
+.money-box b{color:var(--ink)}
+.rate-big{font-size:24px;font-weight:900;color:#0F6F6A;margin:4px 0}
+.fx-form{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin:12px 0 4px}
+.fx-form label{font-size:13px;font-weight:700;color:var(--ink);display:block}
+.fx-form input{width:100%;box-sizing:border-box;border:1.5px solid rgba(74,56,42,.55);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-top:4px}
+.fx-eq{font-size:20px;font-weight:900;color:#C93A50;padding-bottom:10px}
+.fx-rate{max-width:190px}
 </style>
 </head>
 <body>
@@ -611,6 +629,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
     <a href="#plan">行程</a>
     <a href="#stay">住宿</a>
     <a href="#weather">天氣</a>
+    <a href="#money">計程車與匯率</a>
     <a href="#prebudget">行前費用</a>
     <a href="#expenses">記帳</a>
     <a href="#todo">待辦</a>
@@ -1208,6 +1227,58 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
     </div>
   </section>
 
+
+  <!-- 計程車、付款與匯率 -->
+  <section id="money">
+    <h2 class="sec-title"><span class="dot" style="background:var(--coral-deep)"></span>計程車與付款方式</h2>
+    <div class="money-grid">
+      <article class="money-box">
+        <h3>Grab（首選）</h3>
+        <ul>
+          <li>出發前下載註冊、綁台灣信用卡可用，不需新加坡門號或銀行帳戶；選 <b>Standard 4 人座</b>，價格叫車前就顯示。</li>
+          <li>付款選<b>現金（新幣）最划算</b>：2026/9 起 Grab 用外國信用卡加 <b>5% 外國付款費</b>，現金免這筆。</li>
+          <li>孩童未滿 1.35m 搭私人車需增高墊，Grab <b>Kid</b> 車型有附（1–7 歲）；超過 1.35m 搭 Standard 即可。</li>
+        </ul>
+      </article>
+      <article class="money-box alt">
+        <h3>路邊計程車（備案）</h3>
+        <ul>
+          <li>飯店、商場、景點的計程車招呼站排隊上車；市中心部分路段不能路邊攔。</li>
+          <li>跳表起跳約 <b>S$4.60–4.80</b>、每 400m 約 <b>S$0.27</b>。尖峰加 25%（平日 6:00–9:29、每天 17:00–23:59、週末假日 10:00–13:59），午夜–5:59 加 50%，樟宜機場出發加 S$6–8。</li>
+          <li><b>現金付款最划算</b>；信用卡／Apple Pay 加 <b>10% 手續費</b>（另加稅）。計程車後座孩童免安全座椅。</li>
+        </ul>
+      </article>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:19px;margin:0 0 6px;color:#0F6F6A">實用建議</h3>
+      <p style="font-size:15px;line-height:1.7;margin:0">Day 4 萬態夜間回飯店、Day 6 聖淘沙回飯店、Day 7 去機場，用 <b>Grab 付現金</b>最省事。備 <b>S$50–100 小鈔</b>付車資，MRT 與景點消費刷卡即可。計程車刷卡加 10%、Grab 刷外國卡加 5%，都以現金為優先。</p>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:26px"><span class="dot" style="background:var(--teal-deep)"></span>匯率資訊</h2>
+    <div class="money-grid">
+      <article class="money-box">
+        <h3>目前匯率</h3>
+        <p class="rate-big">1 SGD ≈ NT$25.41</p>
+        <p style="margin:0">2026/12/27 中間價，銀行現鈔賣出價會略高。心算：<b>新幣 × 25.4 ≈ 台幣</b>；S$10≈NT$254、S$50≈NT$1,270、S$100≈NT$2,541。</p>
+        <div class="fx-form">
+          <label>新幣 SGD<input id="fxSgd" type="number" min="0" step="0.01" value="100" inputmode="decimal"></label>
+          <span class="fx-eq" aria-hidden="true">⇄</span>
+          <label>台幣 TWD<input id="fxTwd" type="number" min="0" step="1" value="2541" inputmode="decimal"></label>
+        </div>
+        <label style="font-size:13px;font-weight:700;display:block" class="fx-rate">匯率（可改）<input id="fxRate" type="number" min="0" step="0.01" value="25.41" inputmode="decimal" style="width:100%;box-sizing:border-box;border:1.5px solid rgba(74,56,42,.55);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-top:4px"></label>
+      </article>
+      <article class="money-box alt">
+        <h3>換匯與刷卡</h3>
+        <ul>
+          <li>出發前在台灣銀行、兆豐等免手續費銀行先換 <b>S$200 左右小鈔</b>（付 Grab／計程車現金、小吃攤），看「現金賣出價」；外幣 ATM 多半沒有新幣。</li>
+          <li>不足再到新加坡牛車水珍珠大廈或萊佛士坊 The Arcade 換錢所用台幣換，當面點清；機場匯率通常較差，只換急用。</li>
+          <li>MRT、景點、餐廳刷台灣信用卡方便，留意海外交易手續費（多數約 1.5%，依各卡為準）與回饋；結帳若問台幣或新幣，<b>選新幣（SGD）</b>，避免店家匯率加價（DCC）。</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note" style="margin-top:10px">計程車費率、手續費與匯率為 2026/12 查證，出發前再確認；每月價格追蹤時可順便更新匯率。</p>
+  </section>
+
   <!-- 行前費用 -->
   <section id="prebudget">
     <h2 class="sec-title"><span class="dot" style="background:var(--teal)"></span>行前費用</h2>
@@ -1560,5 +1631,16 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
 })();
 </script>
 
+
+<script>
+(function(){
+  var sgd=document.getElementById('fxSgd'),twd=document.getElementById('fxTwd'),rate=document.getElementById('fxRate');
+  if(!sgd||!twd||!rate)return;
+  function r(){var v=parseFloat(rate.value);return v>0?v:25.41;}
+  sgd.addEventListener('input',function(){var v=parseFloat(sgd.value);twd.value=isNaN(v)?'':Math.round(v*r());});
+  twd.addEventListener('input',function(){var v=parseFloat(twd.value);sgd.value=isNaN(v)?'':(v/r()).toFixed(2);});
+  rate.addEventListener('input',function(){var v=parseFloat(sgd.value);if(!isNaN(v))twd.value=Math.round(v*r());});
+})();
+</script>
 </body>
 </html>
