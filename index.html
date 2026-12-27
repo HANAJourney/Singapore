@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFF6E4">
+<meta name="theme-color" content="#0E7C86">
 <title>新加坡繽紛獅城手帖｜2027.03.30–04.05</title>
 <meta name="description" content="2027/03/30–04/05 新加坡親子自由行（一大一小，10 歲女童最愛動物與海洋生物）7 天動物主線行程：每日時間表、景點英文名稱與唸法、當地中文名、推薦星等、地鐵路線方向與轉乘、行前費用與票價參考。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Huninn&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
@@ -278,9 +278,147 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== 2026/12/27 視覺升級：熱帶海岸配色＋襯線標題＋登機證航班卡 ===== */
+:root{
+  --paper:#FFF8EC; --sand:#F6E7CF; --ink:#173A4D; --ink-soft:#4E6B78;
+  --teal:#0E7C86; --magenta:#E85D75; --coral:#FF7A59; --saffron:#FFB84D;
+  --jade:#3E9B6B; --sunset:#FF7A59; --navy:#12314E;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-num:"Baloo 2","Noto Sans TC",sans-serif;
+  --line:2px solid rgba(23,58,77,.88);
+  --shadow:0 10px 28px rgba(18,49,78,.13),0 2px 6px rgba(18,49,78,.08);
+  --r-lg:24px; --r-md:16px;
+}
+body{
+  line-height:1.75; letter-spacing:.01em;
+  background:
+    radial-gradient(circle at 12% -4%,rgba(255,184,77,.35),transparent 34rem),
+    radial-gradient(circle at 105% 18%,rgba(14,124,134,.16),transparent 30rem),
+    repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(14,124,134,.045) 26px 28px),
+    linear-gradient(180deg,#FFF8EC,#FFF3DF 55%,#FDF6E9);
+  background-attachment:fixed;
+}
+h1,h2,h3,.sec-title,.day-head h3{font-family:var(--font-display);letter-spacing:.02em}
+.tl-time,.flight-time,.port b,.count-big,.day-btn b,.amt,.budget-total,.row-item strong{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.nav{background:rgba(255,248,236,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(23,58,77,.16);box-shadow:0 6px 20px rgba(18,49,78,.08)}
+.nav a{border:1.5px solid rgba(23,58,77,.55);padding:8px 14px;font-weight:700;background:rgba(255,255,255,.85)}
+.nav a.brand{background:linear-gradient(135deg,var(--teal),#12A5A0);color:#fff;border-color:transparent}
+.wrap{gap:40px;padding-block:24px 56px}
+.sec-title{font-size:27px;font-weight:900}
+.sec-title .dot{border:none;box-shadow:0 0 0 4px rgba(255,184,77,.35)}
+.card,.day-panel,.hero,.flight{border:1px solid rgba(23,58,77,.16)}
+.hero{background:linear-gradient(180deg,#FFFFFF,#FFF9EF);border-radius:28px}
+.hero-illus{padding:0}
+.hero svg{max-width:none;border:none;border-radius:0}
+.hero-body{padding:22px 22px 24px;gap:14px}
+.eyebrow{font-weight:700;letter-spacing:.14em;color:var(--teal)}
+.hero h1{font-size:clamp(30px,8.6vw,46px);font-weight:900;color:var(--navy)}
+.hero h1 span{background:linear-gradient(120deg,#FFD98A,#FFB84D);border-radius:12px;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-animals{display:flex;gap:10px;align-items:center}
+.hero-animals .animal{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;border:1.5px solid rgba(23,58,77,.18);box-shadow:0 6px 14px rgba(18,49,78,.10)}
+.hero-animals svg{width:38px;height:38px;border:none}
+.hero-animals .a1{background:#E3F4F6}.hero-animals .a2{background:#FDECEC}.hero-animals .a3{background:#EAF6EE}.hero-animals .a4{background:#FFF1D6}
+.hero-animals p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.count{background:linear-gradient(120deg,#FFC65C,#FF9E64);border:1.5px solid rgba(23,58,77,.35);border-radius:18px}
+.chip{border:1.5px solid rgba(23,58,77,.4);background:#fff;font-weight:500;padding:4px 13px}
+.chip.route-chip{background:var(--navy);color:#fff;border-color:transparent;font-family:var(--font-num);letter-spacing:.06em}
+/* 登機證式航班卡 */
+.flight{position:relative;border-radius:22px;background:linear-gradient(180deg,#fff,#FFFBF3)}
+.flight::before,.flight::after{content:"";position:absolute;top:52%;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid rgba(23,58,77,.16);z-index:2}
+.flight::before{left:-12px}.flight::after{right:-12px}
+.flight-top{border-bottom:2px dashed rgba(23,58,77,.28);font-weight:700;letter-spacing:.08em;padding:11px 18px}
+.flight.go .flight-top{background:linear-gradient(120deg,#E85D75,#FF7A59)}
+.flight.back .flight-top{background:linear-gradient(120deg,#0E7C86,#12A5A0)}
+.flight-mid{padding:20px 18px 8px}
+.port b{font-size:34px;color:var(--navy)}
+.route{border-top:2.5px dashed rgba(14,124,134,.55)}
+.flight-bot{padding:6px 18px 18px}
+.flight-time{font-size:23px;font-weight:800;color:var(--navy)}
+.flight-confirm{display:flex;gap:8px;align-items:flex-start;background:#EAF6F4;border:1.5px dashed rgba(14,124,134,.55);border-radius:14px;padding:10px 14px;font-size:14px;color:#0B5A63}
+/* 日期導覽與每日主題色 */
+.days{background:rgba(255,248,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
+.day-btn{border:1.5px solid rgba(23,58,77,.4);border-radius:16px;min-height:58px}
+.day-btn[aria-current="true"]{background:linear-gradient(150deg,#E85D75,#FF7A59);border-color:transparent;box-shadow:0 10px 20px rgba(232,93,117,.35)}
+.day-panel{position:relative;overflow:hidden;padding:22px 20px}
+.day-panel::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--accent,var(--teal))}
+#d0330{--accent:#0E7C86}#d0331{--accent:#E85D75}#d0401{--accent:#F59E0B}
+#d0402{--accent:#3E9B6B}#d0403{--accent:#12A5A0}#d0404{--accent:#7C6BD9}#d0405{--accent:#FF7A59}
+.day-icon{border:1.5px solid rgba(23,58,77,.35);box-shadow:0 8px 18px rgba(18,49,78,.14)}
+.day-head h3{font-size:24px;font-weight:900;color:var(--navy)}
+.tl-rail::before{width:3px;border-radius:3px;background:linear-gradient(180deg,var(--accent,var(--teal)),rgba(14,124,134,.25))}
+.tl-rail::after{border:2.5px solid var(--accent,var(--teal));background:#fff;box-shadow:0 0 0 3px rgba(255,184,77,.35)}
+.tl li.must .tl-rail::after{background:var(--magenta);border-color:#fff}
+.tl-time{font-weight:800;color:var(--navy);font-size:16px}
+.tl-name{font-weight:700}
+.tl-desc{color:#425E6B}
+.tag{border:1.5px solid rgba(23,58,77,.45);font-weight:500}
+.must-tag,.rec-tag{border:none;transform:none;font-weight:700}
+.maplink-pill{border:1.5px solid rgba(14,124,134,.55);background:#EAF6F4;font-weight:700;color:#0B5A63;min-height:38px}
+.events-card{background:linear-gradient(180deg,#12314E,#173A4D);color:#FFF6E4}
+.events-card .event-desc{color:#F3E9D2}.events-card .event-meta{color:#BFD6DE}
+.event-item{border-bottom-color:rgba(255,184,77,.45)}
+.weather-box,.tab-btn[aria-selected="true"],.formrow button{border:1.5px solid rgba(23,58,77,.4);box-shadow:0 8px 18px rgba(18,49,78,.12)}
+.formrow input,.formrow select{border:1.5px solid rgba(23,58,77,.45);font-size:16px;padding:11px;border-radius:14px}
+.formrow button,.clear{min-height:44px}
+.check{min-height:48px}
+.check input{border:2px solid rgba(23,58,77,.6)}
+.bar{border:1.5px solid rgba(23,58,77,.45)}
+.route-canvas{border:1px solid rgba(23,58,77,.2)}
+footer{line-height:1.8;padding:8px 12px 0}
+footer .updated{display:block;font-weight:700;color:var(--teal)}
+@media(max-width:430px){
+  .hero-body{padding:18px}.day-panel{padding:20px 16px}
+  .tl li{grid-template-columns:50px 18px 1fr;column-gap:8px}
+  .day-icon{width:56px;height:56px}.day-icon svg{width:38px;height:38px}
+  .hero-animals .animal{width:46px;height:46px}
+}
+@media print{
+  .nav,.days,.formrow,.clear{display:none!important}
+  body{padding-top:0;background:#fff}
+  .card,.day-panel,.hero,.flight{box-shadow:none;break-inside:avoid}
+  a{text-decoration:none}
+}
 </style>
 </head>
 <body>
+<!-- 原創小動物 SVG 圖示庫（symbol 重複使用） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-penguin" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="26" rx="13" ry="17" fill="#173A4D"/>
+      <ellipse cx="24" cy="30" rx="8.5" ry="12" fill="#FFFFFF"/>
+      <circle cx="19.5" cy="17" r="1.8" fill="#FFFFFF"/><circle cx="28.5" cy="17" r="1.8" fill="#FFFFFF"/>
+      <path d="M21 21h6l-3 3.4z" fill="#FFB84D"/>
+      <path d="M11 27q-5 4-3 10q4-1 6-6zM37 27q5 4 3 10q-4-1-6-6z" fill="#173A4D"/>
+      <path d="M17 44h6M26 44h6" stroke="#FFB84D" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-flamingo" viewBox="0 0 48 48">
+      <path d="M14 30q10-9 22-4q-2 10-13 11q-8 0-9-7z" fill="#FF8FA8"/>
+      <path d="M34 27q7-2 6-11" fill="none" stroke="#FF8FA8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="40" cy="14" r="4.5" fill="#FF8FA8"/>
+      <path d="M43 13l5 2-5 2.4z" fill="#173A4D"/>
+      <circle cx="40.5" cy="13.5" r="1" fill="#173A4D"/>
+      <path d="M22 37v7M22 44h6" stroke="#E85D75" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <path d="M17 30q7-5 14-2q-6 6-14 2z" fill="#E85D75"/>
+    </symbol>
+    <symbol id="ic-manta" viewBox="0 0 48 48">
+      <path d="M24 12q4 6 12 8q7 2 9 6q-8 1-13 5q-4 3-8 3t-8-3q-5-4-13-5q2-4 9-6q8-2 12-8z" fill="#2E7FA8"/>
+      <path d="M24 34q0 6-3 10" fill="none" stroke="#2E7FA8" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="19" cy="24" r="1.6" fill="#FFFFFF"/><circle cx="29" cy="24" r="1.6" fill="#FFFFFF"/>
+      <path d="M20 29q4 2.4 8 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="14" cy="27" r="1.3" fill="#BFE6F2"/><circle cx="34" cy="27" r="1.3" fill="#BFE6F2"/>
+    </symbol>
+    <symbol id="ic-jelly" viewBox="0 0 48 48">
+      <path d="M10 24q0-14 14-14t14 14q-4.6-3-9.3 0t-9.4 0T10 24z" fill="#F6A8C9"/>
+      <circle cx="19" cy="19" r="1.7" fill="#173A4D"/><circle cx="29" cy="19" r="1.7" fill="#173A4D"/>
+      <path d="M21 23q3 2 6 0" fill="none" stroke="#173A4D" stroke-width="2" stroke-linecap="round"/>
+      <path d="M15 27q-3 6 0 12M24 28q-3 6 0 13M33 27q-3 6 0 12" fill="none" stroke="#E85D75" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="15" cy="15" r="2" fill="#FFD3E4"/><circle cx="33" cy="14" r="1.6" fill="#FFD3E4"/>
+    </symbol>
+  </defs>
+</svg>
 
 <nav class="nav" aria-label="主選單">
   <div class="nav-in">
@@ -401,9 +539,17 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
         </div>
       </div>
       <div class="chips">
+        <span class="chip route-chip">TPE → SIN → TPE</span>
         <span class="chip">一大一小親子行</span>
-        <span class="chip">首次初訪必去路線</span>
+        <span class="chip">動物與海洋生物主線</span>
         <span class="chip">全程大眾運輸</span>
+      </div>
+      <div class="hero-animals" aria-label="這趟旅程會遇見的動物：企鵝、火烈鳥、鬼蝠魟與水母">
+        <span class="animal a1"><svg aria-hidden="true"><use href="#ic-penguin"/></svg></span>
+        <span class="animal a2"><svg aria-hidden="true"><use href="#ic-flamingo"/></svg></span>
+        <span class="animal a3"><svg aria-hidden="true"><use href="#ic-manta"/></svg></span>
+        <span class="animal a4"><svg aria-hidden="true"><use href="#ic-jelly"/></svg></span>
+        <p>企鵝、火烈鳥、熊貓、海牛、鬼蝠魟與水母——<br>陪 10 歲小旅人把動物看好看滿。</p>
       </div>
       <p class="note">行程以每日 2–3 個區域為原則，避開正午長時間戶外曝曬；環球影城與萬態動物世界各保留完整一天。</p>
     </div>
@@ -427,7 +573,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
             <span class="tag t-walk">A350-900（A359）・經濟艙 N</span>
             <span class="tag t-walk">飛行 4h30m</span>
           </div>
-          <span class="note">傳統航空通常含托運行李（經濟艙常見每人 1 件 23kg），但 N、Q 是訂位艙等代碼，不代表實際托運額度，請以電子機票明細為準。</span>
+          <span class="note">出發日清晨約 04:40–05:00 從三重上車，05:40 前抵達桃園機場 T1 報到。傳統航空通常含托運行李（經濟艙常見每人 1 件 23kg），但 N、Q 是訂位艙等代碼，不代表實際托運額度，請以電子機票明細為準。</span>
         </div>
       </article>
       <article class="flight back">
@@ -448,6 +594,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
         </div>
       </article>
     </div>
+    <p class="flight-confirm"><span aria-hidden="true">✈</span><span>航班時間依華航 2026/12/14 異動通知確認：去程 CI753 03/30 07:40 TPE → 12:10 SIN（較原訂提早 25 分鐘）；回程 CI754 04/05 13:20 SIN T3 → 18:10 TPE T1。出發前請再以華航官網／App 最新公告為準。</span></p>
   </section>
 
   <!-- 每日行程 -->
@@ -614,7 +761,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
       </ul>
     </article>
     <article class="day-panel" id="d0401" data-date="04/01" aria-labelledby="h-d0401">
-      <div class="day-head"><div class="day-icon" style="background:var(--saffron)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="22" r="14" fill="#179B92"/><path fill="#4CA66B" d="M16 15q6 2 8 6t-4 8q-6-2-6-8t2-6zM28 14q5 3 4 9t-6 4q-2-5 2-13z"/><path fill="#FFB732" d="M12 42h24l-4-6H16z"/><path fill="none" stroke="#EF5080" d="M8 28q16 6 32-8"/></g></svg></div><div><p>Day 3・04/01（四）</p><h3 id="h-d0401">聖淘沙・環球影城全日</h3><p>小小兵樂園先衝，整天留給主題樂園（海洋館改到 Day 6）</p></div></div>
+      <div class="day-head"><div class="day-icon" style="background:#FFE3A3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8q2 22 24 28q3 1 4-2q1-3-2-4Q22 24 19 9q0-3-3-3t-2 2z" fill="#FFC93C" stroke="#B97E10" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 12q3 15 18 21" fill="none" stroke="#FFE9A8" stroke-width="3" stroke-linecap="round"/><path d="M14 8q-1-4 3-5" fill="none" stroke="#3E9B6B" stroke-width="3.4" stroke-linecap="round"/><circle cx="27" cy="24" r="1.6" fill="#173A4D"/><path d="M31 28q2.4 1 4.4-.6" fill="none" stroke="#173A4D" stroke-width="2" stroke-linecap="round"/></svg></div><div><p>Day 3・04/01（四）</p><h3 id="h-d0401">聖淘沙・環球影城全日</h3><p>小小兵樂園先衝，整天留給主題樂園（海洋館改到 Day 6）</p></div></div>
       <ul class="tl">
         <li class="must" data-map="VivoCity Sentosa Express Station" data-name="前往怡豐城 VivoCity 轉聖淘沙捷運">
           <div class="tl-time">09:00</div><div class="tl-rail"></div>
@@ -779,7 +926,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
       </ul>
     </article>
     <article class="day-panel" id="d0404" data-date="04/04" aria-labelledby="h-d0404">
-      <div class="day-head"><div class="day-icon" style="background:var(--magenta)"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1D2E2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="18" width="32" height="24" rx="4" fill="#EF5080"/><path fill="#FFB732" d="M6 18l18-11l18 11z"/><rect x="19" y="28" width="10" height="14" fill="#FFF6E4"/><rect x="12" y="23" width="6" height="6" fill="#179B92"/><rect x="30" y="23" width="6" height="6" fill="#179B92"/></g></svg></div><div><p>Day 6・04/04（日）</p><h3 id="h-d0404">小印度＋哈芝巷＋聖淘沙海洋館</h3><p>上午彩虹屋與彩繪牆，中午滑車，下午海洋館看餵食秀</p></div></div>
+      <div class="day-head"><div class="day-icon" style="background:#DCEFF7"><svg aria-hidden="true"><use href="#ic-manta"/></svg></div><div><p>Day 6・04/04（日）</p><h3 id="h-d0404">小印度＋哈芝巷＋聖淘沙海洋館</h3><p>上午彩虹屋與彩繪牆，中午滑車，下午海洋館看餵食秀</p></div></div>
       <ul class="tl">
         <li class="must" data-map="House of Tan Teng Niah" data-name="小印度 Little India・陳東齡故居">
           <div class="tl-time">09:30</div><div class="tl-rail"></div>
@@ -1024,7 +1171,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-soft)}
     </div>
   </section>
 
-  <footer>打勾與記帳紀錄只存在這台裝置的瀏覽器裡。票價、班次與演出時刻可能調整，出發前請再確認官方公告。</footer>
+  <footer><span class="updated">最後更新：2026/12/27（動物主線行程＋航班時間確認）</span>打勾與記帳紀錄只存在這台裝置的瀏覽器裡。票價、班次與演出時刻可能調整，出發前請再確認官方公告。祝旅途愉快，動物看好看滿！</footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
