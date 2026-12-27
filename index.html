@@ -484,6 +484,82 @@ footer .updated{color:var(--teal-deep)}
   .hero-overlay{position:static;transform:none;width:auto;box-shadow:none}
 }
 </style>
+
+<style>
+/* ===== 2026/12/27 可讀性修正：保留水彩色系，文字與重點色全面加深至 WCAG AA ===== */
+:root{
+  --ink:#4A382A; --ink-soft:#6B5544; --navy:#4A382A;
+  --teal:#0F6F6A; --teal-deep:#0F6F6A; --aqua:#2FA8A0;
+  --magenta:#C93A50; --coral:#F97B8C; --coral-deep:#C93A50;
+  --saffron:#FFD66E; --jade:#1E7D55; --mint:#7FD1AE; --sunset:#B04E22;
+  --line:2px solid rgba(74,56,42,.45);
+}
+body{color:var(--ink)}
+/* 次要文字：由淺灰棕加深，奶油底 6.6:1、白底 7.0:1 */
+.note,.eyebrow,.port small,.day-btn small,.tl-jp,.route-cap,.legend,.day-head p,
+.event-meta,.stay-grid dt,.row-item small,.budget-row .name small,.group-title,
+.check small,.tl-link .map-link,footer{color:var(--ink-soft)}
+.tl-desc{color:#5C4634}
+.hero-animals p{color:var(--ink-soft)}
+/* 天氣卡（原為白字落在淺天藍底，幾乎看不見）：白卡＋深色粗體數字 */
+.weather-box{background:#FFFFFF;color:var(--ink);border:2px solid rgba(15,111,106,.55);
+  box-shadow:0 8px 20px rgba(120,90,60,.16);padding:16px}
+.weather-box.alt{background:#FFFBF2;border-color:rgba(201,58,80,.55)}
+.weather-box b{display:block;font-size:22px;font-weight:900;color:var(--teal-deep);margin-bottom:4px}
+.weather-box.alt b{color:var(--coral-deep)}
+.weather-box small{display:block;font-size:15px;font-weight:600;line-height:1.65;color:var(--ink);margin-top:2px}
+/* 導覽與標籤：深字配淺底、白字只配深色底 */
+.nav a{color:var(--ink);border-color:rgba(74,56,42,.45)}
+.nav a.brand{background:linear-gradient(135deg,#0B5F5B,var(--teal-deep));color:#fff}
+.chip{color:var(--ink);border-color:rgba(74,56,42,.45);font-weight:600}
+.chip.route-chip{background:var(--teal-deep);color:#fff}
+.count{color:var(--ink)}
+.hero-overlay{background:rgba(255,251,243,.88)}
+.hero-overlay .eyebrow{color:var(--teal-deep)}
+.hero-overlay h1{color:var(--ink)}
+/* 航班登機證：漸層兩端都夠深，白字全程可讀 */
+.flight.go .flight-top{background:linear-gradient(120deg,#A82C42,var(--coral-deep));color:#fff}
+.flight.back .flight-top{background:linear-gradient(120deg,#0B5F5B,var(--teal-deep));color:#fff}
+.flight-confirm{color:#0B5A63;background:#E2F2EF;border-color:rgba(15,111,106,.6)}
+/* 日期按鈕與每日主題色（文字/邊框用深色版，粉彩只作填色） */
+.day-btn{color:var(--ink);border-color:rgba(74,56,42,.45)}
+.day-btn[aria-current="true"]{background:linear-gradient(150deg,#A82C42,var(--coral-deep));color:#fff}
+.day-btn[aria-current="true"] small{color:#FFE9EE}
+#d0330{--accent:#0F6F6A}#d0331{--accent:#C93A50}#d0401{--accent:#9C5A00}
+#d0402{--accent:#1E7D55}#d0403{--accent:#1D6FA8}#d0404{--accent:#6A4FA3}#d0405{--accent:#B04E22}
+.tl-time,.port b,.flight-time,.amt,.budget-total,.row-total{color:var(--ink);font-weight:800}
+.stars{color:#9C5A00}
+.tl-ride{background:#EAF4F8;color:var(--ink);border-left-color:var(--teal-deep)}
+/* 交通/必去標籤 */
+.tag{color:var(--ink);border-color:rgba(74,56,42,.5);font-weight:600}
+.t-air{background:var(--sunset);color:#fff}
+.t-bus{background:var(--saffron);color:var(--ink)}
+.t-mrt{background:var(--teal-deep);color:#fff}
+.t-mono{background:var(--jade);color:#fff}
+.t-walk{background:#FFF3DF;color:var(--ink)}
+.must-tag{background:var(--coral-deep);color:#fff}
+.rec-tag{background:#146B4A;color:#fff}
+.flex-tag,.pending-tag{background:var(--saffron);color:var(--ink)}
+.maplink-pill{background:#E2F2EF;color:#0B5A63;border-color:rgba(15,111,106,.6)}
+.map-link{border-bottom-color:rgba(74,56,42,.65)}
+/* 夜間活動卡：暮色加深，奶油字 7.1:1 */
+.events-card{background:linear-gradient(180deg,#4A4E8F,#5B5FA6);color:#FFF7EC}
+.events-card .event-desc{color:#FFF7EC}
+.events-card .event-meta,.events-card .note{color:#E4E9FF}
+.event-item{border-bottom-color:rgba(255,247,236,.55)}
+/* 表單、記帳、清單 */
+.tab-btn{color:var(--ink);border-color:rgba(74,56,42,.5);font-weight:600}
+.tab-btn[aria-selected="true"]{background:linear-gradient(135deg,#0B5F5B,var(--teal-deep));color:#fff}
+.formrow input,.formrow select{color:var(--ink);border-color:rgba(74,56,42,.55);background:#fff}
+.formrow button{background:linear-gradient(135deg,#0B5F5B,var(--teal-deep));color:#fff;font-weight:700}
+.clear{color:var(--ink);border-color:rgba(74,56,42,.5)}
+.expense-name button{color:var(--ink-soft)}
+.check input:checked + span{color:var(--ink-soft)}
+.bar{border-color:rgba(74,56,42,.5)}
+.bar i{background:linear-gradient(90deg,var(--teal-deep),var(--jade))}
+footer .updated{color:var(--teal-deep)}
+:focus-visible{outline-color:var(--teal-deep)}
+</style>
 </head>
 <body>
 <!-- 原創小動物 SVG 圖示庫（symbol 重複使用） -->
