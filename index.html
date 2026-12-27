@@ -582,6 +582,25 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
 .fx-form input{width:100%;box-sizing:border-box;border:1.5px solid rgba(74,56,42,.55);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-top:4px}
 .fx-eq{font-size:20px;font-weight:900;color:#C93A50;padding-bottom:10px}
 .fx-rate{max-width:190px}
+
+/* 餐廳 ++ 計算器 */
+.pp-box{margin-top:14px}
+.pp-top{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:14px;align-items:end}
+@media(max-width:640px){.pp-top{grid-template-columns:1fr}}
+.pp-top label{font-size:13px;font-weight:700;color:var(--ink);display:block}
+.pp-top input{width:100%;box-sizing:border-box;border:1.5px solid rgba(74,56,42,.55);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-top:4px}
+.pp-modes{display:flex;gap:8px;flex-wrap:wrap}
+.pp-mode{flex:1 1 90px;border:1.5px solid rgba(15,111,106,.6);background:#fff;color:#0F6F6A;border-radius:999px;
+  padding:10px 8px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}
+.pp-mode[aria-pressed="true"]{background:linear-gradient(135deg,#A82C42,var(--coral-deep));color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(201,58,80,.3)}
+.pp-rows{margin:14px 0 0;border-top:1.5px dashed rgba(74,56,42,.35)}
+.pp-row{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;font-size:15px;color:var(--ink);
+  border-bottom:1.5px dashed rgba(74,56,42,.2);font-variant-numeric:tabular-nums}
+.pp-row b{white-space:nowrap}
+.pp-row.total{font-size:18px;font-weight:900;color:#C93A50;border-bottom:none}
+.pp-row.twd{font-size:17px;font-weight:900;color:#0F6F6A;border-bottom:none;padding-top:2px}
+.pp-note{font-size:14px;line-height:1.7;color:var(--ink-soft,#6B5544);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -1277,6 +1296,26 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         </ul>
       </article>
     </div>
+    <article class="money-box pp-box">
+      <h3>餐廳「++」計算器</h3>
+      <p style="margin:0 0 12px">有服務生的餐廳、咖啡廳菜單常寫 <b>++</b>：第一個 + 是 <b>10% 服務費</b>，第二個 + 是 <b>9% GST 消費稅</b>（加在含服務費的金額上），結帳約多付 <b>19.9%</b>，不用再給小費。輸入菜單價自動算：</p>
+      <div class="pp-top">
+        <label>菜單價 SGD<input id="ppPrice" type="number" min="0" step="0.01" value="30" inputmode="decimal"></label>
+        <div class="pp-modes" role="group" aria-label="計價方式">
+          <button class="pp-mode" type="button" data-ppmode="plusplus" aria-pressed="true">++ 服務費+GST</button>
+          <button class="pp-mode" type="button" data-ppmode="plus" aria-pressed="false">+ 只加 GST</button>
+          <button class="pp-mode" type="button" data-ppmode="nett" aria-pressed="false">nett 實付價</button>
+        </div>
+      </div>
+      <div class="pp-rows" aria-live="polite">
+        <div class="pp-row"><span>菜單價</span><b id="ppBase">S$30.00</b></div>
+        <div class="pp-row"><span>服務費 10%</span><b id="ppService">S$3.00</b></div>
+        <div class="pp-row"><span>GST 9%（含服務費後計算）</span><b id="ppGst">S$2.97</b></div>
+        <div class="pp-row total"><span>結帳總額</span><b id="ppTotal">S$35.97</b></div>
+        <div class="pp-row twd"><span id="ppTwdLabel">約台幣（匯率 25.41）</span><b id="ppTwd">NT$914</b></div>
+      </div>
+      <p class="pp-note">只寫一個 <b>+</b> 通常只加 9% GST（沒服務費）；寫 <b>nett</b> 就是含稅實付價。小販中心、美食街、速食店多為實付價，不用加。台幣金額依上方「匯率（可改）」即時換算，刷卡另計海外交易手續費。</p>
+    </article>
     <p class="note" style="margin-top:10px">計程車費率、手續費與匯率為 2026/12 查證，出發前再確認；每月價格追蹤時可順便更新匯率。</p>
   </section>
 
@@ -1692,6 +1731,38 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
   sgd.addEventListener('input',function(){var v=parseFloat(sgd.value);twd.value=isNaN(v)?'':Math.round(v*r());});
   twd.addEventListener('input',function(){var v=parseFloat(twd.value);sgd.value=isNaN(v)?'':(v/r()).toFixed(2);});
   rate.addEventListener('input',function(){var v=parseFloat(sgd.value);if(!isNaN(v))twd.value=Math.round(v*r());});
+
+  /* 餐廳 ++ 計算器：與上方匯率共用 */
+  var ppPrice=document.getElementById('ppPrice');
+  if(ppPrice){
+    var ppMode='plusplus';
+    var ppBtns=document.querySelectorAll('[data-ppmode]');
+    var el=function(id){return document.getElementById(id);};
+    function fmt(v){return 'S$'+v.toFixed(2);}
+    function ppCalc(){
+      var base=parseFloat(ppPrice.value);
+      if(isNaN(base)||base<0)base=0;
+      var service=ppMode==='plusplus'?base*0.10:0;
+      var gst=ppMode==='nett'?0:(base+service)*0.09;
+      var total=base+service+gst;
+      el('ppBase').textContent=fmt(base);
+      el('ppService').textContent=fmt(service);
+      el('ppGst').textContent=fmt(gst);
+      el('ppTotal').textContent=fmt(total);
+      el('ppTwdLabel').textContent='約台幣（匯率 '+r()+'）';
+      el('ppTwd').textContent='NT$'+Math.round(total*r()).toLocaleString('zh-Hant-TW');
+    }
+    ppPrice.addEventListener('input',ppCalc);
+    rate.addEventListener('input',ppCalc);
+    Array.prototype.forEach.call(ppBtns,function(btn){
+      btn.addEventListener('click',function(){
+        ppMode=btn.getAttribute('data-ppmode');
+        Array.prototype.forEach.call(ppBtns,function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+        ppCalc();
+      });
+    });
+    ppCalc();
+  }
 })();
 </script>
 </body>
