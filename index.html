@@ -540,6 +540,11 @@ body{color:var(--ink)}
 .must-tag{background:var(--coral-deep);color:#fff}
 .rec-tag{background:#146B4A;color:#fff}
 .flex-tag,.pending-tag{background:var(--saffron);color:var(--ink)}
+/* 購票標籤：深底白字/淺底深字，確保可讀 */
+.ticket-tag,.free-tag,.opt-ticket-tag{font-size:12px;border-radius:8px;padding:0 6px;line-height:1.6;font-weight:700;white-space:nowrap}
+.ticket-tag{background:#0B5F5B;color:#fff}
+.free-tag{background:#DFF2E4;color:#14532D;border:1.5px solid #2E7D55}
+.opt-ticket-tag{background:#FDE3B8;color:#6B3E00;border:1.5px solid #B97A12}
 .maplink-pill{background:#E2F2EF;color:#0B5A63;border-color:rgba(15,111,106,.6)}
 .map-link{border-bottom-color:rgba(74,56,42,.65)}
 /* 夜間活動卡：暮色加深，奶油字 7.1:1 */
@@ -748,6 +753,11 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
       <span class="tag t-bus">公車</span>
       <span class="tag t-mono">聖淘沙捷運</span>
       <span class="tag t-walk">步行</span>
+      <span aria-hidden="true">｜</span>
+      <span>門票：</span>
+      <span class="ticket-tag">🎫 需購票</span>
+      <span class="free-tag">免費</span>
+      <span class="opt-ticket-tag">選配・需購票</span>
     </div>
     <div class="day-list">
     <article class="day-panel" id="d0330" data-date="03/30" aria-labelledby="h-d0330">
@@ -773,7 +783,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Jewel Changi Airport" data-name="星耀樟宜 Jewel（雨漩渦瀑布）">
           <div class="tl-time">13:15</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jewel%20Changi%20Airport&amp;travelmode=transit" target="_blank" rel="noopener">星耀樟宜 Jewel（雨漩渦瀑布）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jewel%20Changi%20Airport&amp;travelmode=transit" target="_blank" rel="noopener">星耀樟宜 Jewel（雨漩渦瀑布）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Jewel Changi Airport – HSBC Rain Vortex</span><br>唸法：Jewel 唸「JOO-ul」<br>當地中文：星耀樟宜・匯豐雨漩渦</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：40 公尺室內瀑布免費看，就在機場，抵達第一站最震撼。</p>
             <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
@@ -783,11 +793,11 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Jewel Changi Airport Canopy Park" data-name="星空花園鏡子迷宮＋Pokémon Center">
           <div class="tl-time">14:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jewel%20Changi%20Airport%20Canopy%20Park&amp;travelmode=transit" target="_blank" rel="noopener">星空花園鏡子迷宮＋Pokémon Center<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jewel%20Changi%20Airport%20Canopy%20Park&amp;travelmode=transit" target="_blank" rel="noopener">星空花園鏡子迷宮＋Pokémon Center<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Canopy Park – Mirror Maze &amp; Pokémon Center Singapore</span><br>唸法：Mirror Maze 唸「MIR-er MAYZ」<br>當地中文：星空花園・鏡子迷宮／寶可夢中心（Jewel 4 樓）</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：鏡面迷宮拍照超夢幻，10 歲女生第一天就玩到不想走。</p>
             <div class="tags"><span class="tag t-walk">園內步行</span></div>
-            <div class="tl-desc">鏡子迷宮票成人 SGD 18.90、兒童 SGD 13.90，含星空花園入場；只進星空花園每人 SGD 8（參考價，每月追蹤）。玩完順路去 Jewel 4 樓 Pokémon Center 看玩偶與文具，行李先寄放再輕鬆玩。</div><div class="tl-link"><a class="map-link" href="https://www.jewelchangiairport.com/en/attractions/mirror-maze.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+            <div class="tl-desc">鏡子迷宮票成人 SGD 18.90、兒童 SGD 13.90，含星空花園入場；只進星空花園每人 SGD 8（參考價，每月追蹤）。玩完順路去 Jewel 4 樓 Pokémon Center 看玩偶與文具，行李先寄放再輕鬆玩（寶可夢中心免費逛，不用門票）。</div><div class="tl-link"><a class="map-link" href="https://www.jewelchangiairport.com/en/attractions/mirror-maze.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
           </div>
         </li>
         <li class="must" data-map="Hotel Mi Rochor Singapore" data-name="地鐵前往米梧槽酒店 Check-in">
@@ -829,7 +839,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Merlion Park Singapore" data-name="魚尾獅公園 Merlion Park">
           <div class="tl-time">09:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Merlion%20Park%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">魚尾獅公園 Merlion Park<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Merlion%20Park%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">魚尾獅公園 Merlion Park<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Merlion Park</span><br>唸法：Merlion 唸「MER-lie-on」<br>當地中文：魚尾獅公園</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：新加坡最經典地標，早上順光、人少最好拍。</p>
             <div class="tags"><span class="tag t-mrt">地鐵約 10 分</span><span class="tag t-walk">步行約 8 分</span></div>
@@ -840,7 +850,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="ArtScience Museum Singapore" data-name="藝術科學博物館 teamLab Future World">
           <div class="tl-time">10:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ArtScience%20Museum%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">藝術科學博物館 teamLab Future World<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ArtScience%20Museum%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">藝術科學博物館 teamLab Future World<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：ArtScience Museum – Future World by teamLab</span><br>唸法：ArtScience 唸「ART-SY-ence」<br>當地中文：藝術科學博物館・未來世界</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：互動光影展，自己畫的圖會變成動畫，室內有冷氣不怕曬。</p>
             <div class="tags"><span class="tag t-walk">步行約 12 分</span></div>
@@ -860,7 +870,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Gardens by the Bay Cloud Forest" data-name="濱海灣花園雙冷室（花穹＋雲霧林）">
           <div class="tl-time">13:30</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gardens%20by%20the%20Bay%20Cloud%20Forest&amp;travelmode=transit" target="_blank" rel="noopener">濱海灣花園雙冷室（花穹＋雲霧林）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gardens%20by%20the%20Bay%20Cloud%20Forest&amp;travelmode=transit" target="_blank" rel="noopener">濱海灣花園雙冷室（花穹＋雲霧林）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Gardens by the Bay – Flower Dome &amp; Cloud Forest</span><br>當地中文：濱海灣花園・花穹＆雲霧林</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：室內瀑布加冷室避暑，大人小孩都喜歡，下午最熱時段剛好。</p>
             <div class="tags"><span class="tag t-walk">經天橋步行約 10 分</span></div>
@@ -874,13 +884,13 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
             <p class="tl-jp"><span lang="en">英文：Satay by the Bay / Marina Bay Sands Food Court</span><br>唸法：Satay 唸「sah-TAY」<br>當地中文：濱海灣沙嗲灣／金沙美食街</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：看燈光秀前先吃飽，小孩才有體力等到 19:45。</p>
             <div class="tags"><span class="tag t-walk">步行約 5 分</span></div>
-            <div class="tl-desc">原行程漏了晚餐，這裡補上：在 Satay by the Bay 或回金沙美食街吃晚餐、休息補水。體力夠可順路加 OCBC Skyway 空中步道看夕陽（成人約 SGD 14、兒童約 SGD 10，遇雨暫停），不強求。</div>
+            <div class="tl-desc">原行程漏了晚餐，這裡補上：在 Satay by the Bay 或回金沙美食街吃晚餐、休息補水。體力夠可順路加 <span class="opt-ticket-tag">選配・需購票</span> OCBC Skyway 空中步道看夕陽（成人約 SGD 14、兒童約 SGD 10，遇雨暫停），不強求。</div>
           </div>
         </li>
         <li class="must" data-map="Supertree Grove Gardens by the Bay" data-name="花園狂想曲燈光秀（Supertree Grove）">
           <div class="tl-time">19:45</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Supertree%20Grove%20Gardens%20by%20the%20Bay&amp;travelmode=transit" target="_blank" rel="noopener">花園狂想曲燈光秀（Supertree Grove）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Supertree%20Grove%20Gardens%20by%20the%20Bay&amp;travelmode=transit" target="_blank" rel="noopener">花園狂想曲燈光秀（Supertree Grove）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Garden Rhapsody (Supertree Grove)</span><br>當地中文：花園狂想曲燈光秀・擎天樹叢</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：免費，躺在擎天樹下看燈光音樂秀，親子必看。</p>
             <div class="tags"><span class="tag t-walk">步行約 2 分</span></div>
@@ -890,7 +900,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li data-map="Event Plaza Marina Bay Sands" data-name="金沙「幻彩生輝」水舞光影秀">
           <div class="tl-time">21:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Event%20Plaza%20Marina%20Bay%20Sands&amp;travelmode=transit" target="_blank" rel="noopener">金沙「幻彩生輝」水舞光影秀<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Event%20Plaza%20Marina%20Bay%20Sands&amp;travelmode=transit" target="_blank" rel="noopener">金沙「幻彩生輝」水舞光影秀<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">視體力</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Spectra – A Light &amp; Water Show (Event Plaza, Marina Bay Sands)</span><br>當地中文：濱海灣金沙「幻彩生輝」水舞光影秀</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：免費，能和擎天樹燈光秀串聯；小孩累了可跳過。</p>
             <div class="tags"><span class="tag t-walk">步行約 12 分</span><span class="tag t-mrt">地鐵藍線 12 分</span></div>
@@ -916,7 +926,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Universal Studios Singapore" data-name="新加坡環球影城 Universal Studios">
           <div class="tl-time">10:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Universal%20Studios%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">新加坡環球影城 Universal Studios<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Universal%20Studios%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">新加坡環球影城 Universal Studios<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Universal Studios Singapore</span><br>當地中文：新加坡環球影城</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：孩子最期待的主題樂園，週四平日人較少。</p>
             <div class="tags"><span class="tag t-walk">步行約 3 分</span></div>
@@ -970,7 +980,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Bird Paradise Singapore" data-name="飛禽公園 Bird Paradise（企鵝與火烈鳥）">
           <div class="tl-time">09:15</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bird%20Paradise%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">飛禽公園 Bird Paradise（企鵝與火烈鳥）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bird%20Paradise%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">飛禽公園 Bird Paradise（企鵝與火烈鳥）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Bird Paradise – Penguin Cove &amp; Crimson Wetlands</span><br>唸法：Paradise 唸「PAIR-uh-dyse」<br>當地中文：飛禽公園・企鵝灣／緋紅濕地</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：企鵝游泳、粉紅火烈鳥、鸚鵡餵食，愛動物的小孩會尖叫。</p>
             <div class="tags"><span class="tag t-bus">接駁車抵達</span><span class="tag t-walk">園內步行</span></div>
@@ -980,11 +990,11 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="River Wonders Singapore" data-name="河川生態園 River Wonders">
           <div class="tl-time">14:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=River%20Wonders%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">河川生態園 River Wonders<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=River%20Wonders%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">河川生態園 River Wonders<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：River Wonders</span><br>當地中文：河川生態園</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：步道多有遮蔽、能看大熊貓，午後雷雨也不怕。</p>
             <div class="tags"><span class="tag t-walk">步行約 3 分</span></div>
-            <div class="tl-desc">大部分步道有遮蔽，不怕午後雷雨。看大熊貓、海牛館，還能搭亞馬遜河探索船（身高 106 公分以上）。「Once Upon a River」動物秀座位提前 2 小時線上預約。門票買飛禽＋河川＋夜間三園套票（Destination Pass），價格每月 15 日追蹤比價；原本雙園參考價成人 SGD 88、兒童 SGD 60。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/river-wonders.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+            <div class="tl-desc">大部分步道有遮蔽，不怕午後雷雨。看大熊貓、海牛館，還能搭亞馬遜河探索船（身高 106 公分以上，另付約 SGD 5／人）。「Once Upon a River」動物秀免費，座位提前 2 小時線上預約。門票買飛禽＋河川＋夜間三園套票（Destination Pass），價格每月 15 日追蹤比價；原本雙園參考價成人 SGD 88、兒童 SGD 60。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/river-wonders.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
           </div>
         </li>
         <li data-map="Night Safari Singapore" data-name="園區內晚餐・休息">
@@ -999,11 +1009,11 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Night Safari Singapore" data-name="夜間野生動物園 Night Safari">
           <div class="tl-time">19:15</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Night%20Safari%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">夜間野生動物園 Night Safari<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Night%20Safari%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">夜間野生動物園 Night Safari<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Night Safari</span><br>當地中文：夜間野生動物園</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：全球首座夜間動物園，搭遊園車看夜行動物，新加坡獨有的體驗。</p>
             <div class="tags"><span class="tag t-walk">步行約 1 分</span></div>
-            <div class="tl-desc">全球首座夜間動物園！19:30 先看「夜晚的精靈」（Creatures of the Night）動物秀，座位提前 2 小時線上預約，再搭遊園車看夜行動物。門票含在三園套票裡，價格每月追蹤。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/night-safari.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+            <div class="tl-desc">全球首座夜間動物園！19:30 先看「夜晚的精靈」（Creatures of the Night）動物秀（免費，座位提前 2 小時線上預約），再搭遊園車看夜行動物。門票含在三園套票裡，價格每月追蹤。</div><div class="tl-link"><a class="map-link" href="https://www.mandai.com/en/night-safari.html" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
           </div>
         </li>
         <li data-map="Hotel Mi Rochor Singapore" data-name="Grab 直接回飯店">
@@ -1024,7 +1034,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li data-map="Buddha Tooth Relic Temple Singapore" data-name="牛車水寶塔街・佛牙寺（縮短版）">
           <div class="tl-time">10:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buddha%20Tooth%20Relic%20Temple%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">牛車水寶塔街・佛牙寺（縮短版）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">可選</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buddha%20Tooth%20Relic%20Temple%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">牛車水寶塔街・佛牙寺（縮短版）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="flex-tag">可選</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Chinatown – Buddha Tooth Relic Temple &amp; Museum</span><br>當地中文：牛車水・佛牙寺龍華院</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：寶塔街買小伴手禮為主，佛牙寺縮短參觀、可選。</p>
             <div class="tags"><span class="tag t-mrt">地鐵藍線 8 分</span><span class="tag t-walk">步行約 5 分</span></div>
@@ -1045,7 +1055,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="National Gallery Singapore" data-name="國家美術館兒童藝術中心（免費手作）">
           <div class="tl-time">13:30</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=National%20Gallery%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">國家美術館兒童藝術中心（免費手作）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=National%20Gallery%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">國家美術館兒童藝術中心（免費手作）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：National Gallery Singapore – Keppel Centre for Art Education</span><br>唸法：Gallery 唸「GAL-uh-ree」<br>當地中文：新加坡國家美術館・吉寶兒童藝術教育中心</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：專為 4–12 歲設計、免費、可以動手創作，比看歷史展更適合她。</p>
             <div class="tags"><span class="tag t-mrt">地鐵約 10 分</span><span class="tag t-walk">步行約 6 分</span></div>
@@ -1060,7 +1070,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
             <p class="tl-jp"><span lang="en">英文：Clarke Quay – Song Fa Bak Kut Teh</span><br>唸法：Quay 唸「KEE」（不是 kway）；Bak Kut Teh 唸「BAH-koot-TEH」<br>當地中文：克拉碼頭・松發肉骨茶</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：胡椒排骨湯可續，傍晚河畔彩色倉庫很好拍。</p>
             <div class="tags"><span class="tag t-walk">步行約 10 分</span></div>
-            <div class="tl-desc">彩色倉庫街傍晚超好拍。晚餐吃必比登推薦「松發肉骨茶」（胡椒排骨湯可續），小孩可點滷豬腳或青菜。傍晚搭新加坡河遊船看河岸夜景（約 40 分，成人約 SGD 28、兒童約 SGD 18，參考價）。</div><div class="tl-link"><a class="map-link" href="https://songfa.com.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
+            <div class="tl-desc">彩色倉庫街傍晚超好拍。晚餐吃必比登推薦「松發肉骨茶」（胡椒排骨湯可續），小孩可點滷豬腳或青菜。傍晚可搭 <span class="opt-ticket-tag">選配・需購票</span> 新加坡河遊船看河岸夜景（約 40 分，成人約 SGD 28、兒童約 SGD 18，參考價）。</div><div class="tl-link"><a class="map-link" href="https://songfa.com.sg/" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H3v7h2V5zm0 9H3v7h7v-2H5v-5zm14 5h-5v2h7v-7h-2v5z"/></svg>參考資訊</a></div>
           </div>
         </li>
       </ul>
@@ -1071,7 +1081,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="House of Tan Teng Niah" data-name="小印度 Little India・陳東齡故居">
           <div class="tl-time">09:30</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=House%20of%20Tan%20Teng%20Niah&amp;travelmode=transit" target="_blank" rel="noopener">小印度 Little India・陳東齡故居<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=House%20of%20Tan%20Teng%20Niah&amp;travelmode=transit" target="_blank" rel="noopener">小印度 Little India・陳東齡故居<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Little India – House of Tan Teng Niah</span><br>唸法：Tan Teng Niah 唸「TAN-teng-NYAH」<br>當地中文：小印度・陳東齡故居</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：彩虹色老屋超好拍，飯店走路就到，免費。</p>
             <div class="tags"><span class="tag t-walk">步行約 8 分</span></div>
@@ -1081,7 +1091,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Sultan Mosque Singapore" data-name="甘榜格南・蘇丹回教堂＆哈芝巷">
           <div class="tl-time">10:15</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sultan%20Mosque%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">甘榜格南・蘇丹回教堂＆哈芝巷<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sultan%20Mosque%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">甘榜格南・蘇丹回教堂＆哈芝巷<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="free-tag">免費</span></div>
             <p class="tl-jp"><span lang="en">英文：Kampong Glam – Sultan Mosque &amp; Haji Lane</span><br>唸法：Kampong Glam 唸「KAHM-pong GLAHM」；Haji 唸「HAH-jee」<br>當地中文：甘榜格南・蘇丹回教堂＆哈芝巷</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★☆</span> 推薦 4/5：金色圓頂清真寺與彩繪巷弄，週末街區最熱鬧。</p>
             <div class="tags"><span class="tag t-walk">步行約 15 分</span></div>
@@ -1091,7 +1101,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Skyline Luge Sentosa Singapore" data-name="聖淘沙斜坡滑車 Skyline Luge">
           <div class="tl-time">11:30</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Skyline%20Luge%20Sentosa%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">聖淘沙斜坡滑車 Skyline Luge<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Skyline%20Luge%20Sentosa%20Singapore&amp;travelmode=transit" target="_blank" rel="noopener">聖淘沙斜坡滑車 Skyline Luge<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Skyline Luge Sentosa</span><br>唸法：Luge 唸「LOOZH」<br>當地中文：聖淘沙斜坡滑車</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：自己駕駛滑車衝下山，10 歲最愛的設施之一。</p>
             <div class="tags"><span class="tag t-mrt">地鐵約 25 分</span><span class="tag t-mono">聖淘沙捷運</span></div>
@@ -1102,7 +1112,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <li class="must" data-map="Singapore Oceanarium" data-name="新加坡海洋館（必去・看餵食秀）">
           <div class="tl-time">13:00</div><div class="tl-rail"></div>
           <div class="tl-body">
-            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Singapore%20Oceanarium&amp;travelmode=transit" target="_blank" rel="noopener">新加坡海洋館（必去・看餵食秀）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span></div>
+            <div class="tl-name"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Singapore%20Oceanarium&amp;travelmode=transit" target="_blank" rel="noopener">新加坡海洋館（必去・看餵食秀）<svg class="pin" viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a><span class="must-tag">必去</span><span class="ticket-tag">🎫 需購票</span></div>
             <p class="tl-jp"><span lang="en">英文：Singapore Oceanarium</span><br>唸法：Oceanarium 唸「oh-shuh-NAIR-ee-um」<br>當地中文：新加坡海洋館（原 S.E.A. 海洋館）</p>
             <p class="tl-star"><span class="stars" aria-hidden="true">★★★★★</span> 推薦 5/5：22 個展區、鬼蝠魟與錘頭鯊，愛海洋生物的小孩必去。</p>
             <div class="tags"><span class="tag t-walk">步行約 10 分</span></div>
@@ -1210,7 +1220,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
       </div>
 
       <div class="event-item">
-        <div class="event-head"><b>聖淘沙「時光之翼」海上水舞煙火秀</b></div>
+        <div class="event-head"><b>聖淘沙「時光之翼」海上水舞煙火秀</b><span class="opt-ticket-tag">選配・需購票</span></div>
         <div class="event-meta">地點：Siloso Beach 西樂索海灘｜每晚 19:40、20:40（每場約 20 分）｜需購票（標準座約 SGD 22 起）</div>
         <div class="event-desc">Day 6 在聖淘沙看完海洋館餵食秀若還有體力可加購；累了就直接回市區打包，不勉強。</div>
         <div><a class="map-link" style="font-size:13px" href="https://www.mountfaberleisure.com/attraction/wings-of-time/" target="_blank" rel="noopener">官方購票資訊</a></div>
@@ -1394,7 +1404,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
         <button class="tab-btn" type="button" role="tab" aria-selected="true" data-costtab="known">已知／已訂（TWD）</button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-costtab="estimate">景點票價參考（SGD）</button>
       </div>
-      <div class="tabbody" id="cost-known"><div class="budget-list"><div class="budget-row"><div class="name">機加酒（一大一小）<small>中華航空 CI753＋CI754 來回＋米梧槽酒店 高級雙床房 6 晚</small></div><div class="amt">TWD 50,742</div></div><div class="budget-row"><div class="name">回程機場接送（已訂）<small>04/05 KKday 接機，桃園機場 T1 → 住家，經濟型 5 人座（原價 TWD 828，9 折碼折 83，Points 折 8）</small></div><div class="amt">TWD 737</div></div><div class="budget-row"><div class="name">去程機場接送（已訂）<small>03/30 05:00 KKday 送機，住家 → 桃園機場 T1，經濟型 5 人座（原價 TWD 893，9 折碼折 89，未使用 Points）</small></div><div class="amt">TWD 804</div></div><div class="budget-row"><div class="name">景點門票預購<span class="pending-tag">待填</span><small>環球影城、濱海灣花園、萬態三園套票、海洋館、滑車、ArtScience（每月 15 日追蹤比價）</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">網卡 / eSIM<span class="pending-tag">待填</span><small>新加坡 7 天上網</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">旅遊平安險＋不便險<span class="pending-tag">待填</span><small>一大一小 7 天</small></div><div class="amt">TWD 0</div></div></div><div class="budget-total"><span>目前已知總額</span><b>TWD 52,283</b></div><p class="note">只記錄實際已付款金額，避免把估價當成已付費用。</p></div>
+      <div class="tabbody" id="cost-known"><div class="budget-list"><div class="budget-row"><div class="name">機加酒（一大一小）<small>中華航空 CI753＋CI754 來回＋米梧槽酒店 高級雙床房 6 晚</small></div><div class="amt">TWD 50,742</div></div><div class="budget-row"><div class="name">回程機場接送（已訂）<small>04/05 KKday 接機，桃園機場 T1 → 住家，經濟型 5 人座（原價 TWD 828，9 折碼折 83，Points 折 8）</small></div><div class="amt">TWD 737</div></div><div class="budget-row"><div class="name">去程機場接送（已訂）<small>03/30 05:00 KKday 送機，住家 → 桃園機場 T1，經濟型 5 人座（原價 TWD 893，9 折碼折 89，未使用 Points）</small></div><div class="amt">TWD 804</div></div><div class="budget-row"><div class="name">景點門票預購<span class="pending-tag">待填</span><small>環球影城、濱海灣花園、萬態三園套票、海洋館、滑車、鏡子迷宮、ArtScience（每月 15 日追蹤比價）</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">網卡 / eSIM<span class="pending-tag">待填</span><small>新加坡 7 天上網</small></div><div class="amt">TWD 0</div></div><div class="budget-row"><div class="name">旅遊平安險＋不便險<span class="pending-tag">待填</span><small>一大一小 7 天</small></div><div class="amt">TWD 0</div></div></div><div class="budget-total"><span>目前已知總額</span><b>TWD 52,283</b></div><p class="note">只記錄實際已付款金額，避免把估價當成已付費用。</p></div>
       <div class="tabbody" id="cost-estimate" hidden><div class="rows"><div class="row-item"><span>濱海灣花園雙冷室<small>成人約 S$46／兒童 3–12 歲約 S$32</small></span><strong>約 S$78</strong></div><div class="row-item"><span>環球影城（非尖峰起價）<small>成人約 S$76／兒童 4–12 歲約 S$69</small></span><strong>約 S$145</strong></div><div class="row-item"><span>萬態三園套票（飛禽＋河川＋夜間）<small>尚未購買，每月 15 日追蹤比價；原雙園參考成人 S$88／兒童 S$60</small></span><strong>追蹤中</strong></div><div class="row-item"><span>新加坡海洋館（必去）<small>成人約 S$55／兒童 4–12 歲約 S$43</small></span><strong>約 S$98</strong></div><div class="row-item"><span>聖淘沙斜坡滑車 Skyline Luge<small>3 趟約 S$33／人</small></span><strong>約 S$66</strong></div><div class="row-item"><span>星耀樟宜鏡子迷宮<small>成人 S$18.90／兒童 S$13.90，含星空花園入場</small></span><strong>約 S$32.80</strong></div><div class="row-item"><span>ArtScience Museum teamLab Future World<small>尚未購買，每月 15 日追蹤比價</small></span><strong>追蹤中</strong></div><div class="row-item"><span>國家美術館兒童藝術中心<small>免費（4–12 歲手作空間）</small></span><strong>S$0</strong></div><div class="row-item"><span>選配：OCBC Skyway<small>成人 S$14／兒童 S$10</small></span><strong>約 S$24</strong></div><div class="row-item"><span>選配：新加坡河遊船<small>成人約 S$28／兒童約 S$18</small></span><strong>約 S$46</strong></div></div><div class="row-total"><span>已知參考小計（未含萬態三園與 ArtScience）</span><b>約 S$420</b></div><p class="note">一大一小一組的參考價，為目前可查到的公開價格，不是 2027 年保證售價；環球影城依日期浮動。未購買門票每月 15 日追蹤比價，有促銷再下手。未含交通、餐飲、紀念品。</p><p class="note"><a class="map-link" href="https://www.gardensbythebay.com.sg/en/frequently-asked-questions/general.html" target="_blank" rel="noopener">花園票價</a>　<a class="map-link" href="https://www.rwsentosa.com/en/attractions/universal-studios-singapore" target="_blank" rel="noopener">環球影城</a>　<a class="map-link" href="https://www.mandai.com/en/tickets-and-passes/promotions.html" target="_blank" rel="noopener">Mandai 套票</a></p></div>
     </div>
   </section>
@@ -1456,7 +1466,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset
 
   var LISTS={
     todo:{title:'訂位與行前確認',groups:[{items:[
-      ['購買景點電子門票（官網／Klook／KKday）','環球影城（指定 04/01）、濱海灣花園雙冷室、萬態三園套票（飛禽＋河川＋夜間）、新加坡海洋館、Skyline Luge、ArtScience teamLab；每月 15 日追蹤比價'],
+      ['購買景點電子門票（官網／Klook／KKday）','環球影城（指定 04/01）、濱海灣花園雙冷室、萬態三園套票（飛禽＋河川＋夜間）、新加坡海洋館、Skyline Luge、星空花園鏡子迷宮、ArtScience teamLab；每月 15 日追蹤比價'],
       ['確認萬態三園套票可同日使用並預約入園時段','飛禽公園上午、河川生態園下午、夜間動物園晚上'],
       ['動物秀座位提前 2 小時線上預約','河川生態園 Once Upon a River、夜間動物園 19:30「夜晚的精靈」'],['確認海洋館 04/04 講解與餵食時段','13:15 Open Ocean 講解、16:00 潛水員餵食秀'],['確認小孩身高','亞馬遜河探索船 106 公分以上、Skyline Luge 自己駕駛 110 公分以上'],
       ['確認環球影城設施身高限制與維修公告'],
